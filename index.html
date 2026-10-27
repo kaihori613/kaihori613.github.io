@@ -628,6 +628,46 @@
 
   .story-card.wide img { height: 100%; min-height: 300px; }
 
+  /* Text-only story cards (Phase 4 — no photos yet) */
+  .story-card.text-only {
+    grid-template-rows: 1fr;
+    border-top: 2px solid rgba(240,160,48,0.35);
+  }
+
+  /* Phase 4 geometry spec strip */
+  .spec-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5px;
+    margin-top: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-top: none;
+  }
+
+  .spec-cell {
+    background: var(--bg3);
+    padding: 0.9rem 1rem;
+  }
+
+  .spec-value {
+    font-family: var(--mono);
+    font-size: 1.15rem;
+    color: var(--amber);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .spec-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.35rem;
+    line-height: 1.45;
+  }
+
   /* GEO parabolic dish — CAD image */
   .cad-viewer-wrap {
     margin-top: 1.5px;
@@ -977,6 +1017,7 @@
     .story-grid { grid-template-columns: 1fr; }
     .story-card.wide { grid-column: auto; grid-template-columns: 1fr; }
     .story-card img, .story-card.wide img { height: 210px; min-height: 0; }
+    .spec-strip { grid-template-columns: 1fr 1fr; }
     .lband-photo-grid { grid-template-columns: 1fr; }
     .skills-grid { grid-template-columns: 1fr 1fr; }
     .exp-item { grid-template-columns: 1fr; }
@@ -1012,8 +1053,8 @@
       </div>
       <p class="hero-tagline fade-up delay-2">
         Building systems that operate where failure isn't an option —
-        from spacecraft mission design and X-band link budgets to RF hardware,
-        structural analysis, and numerical simulation.
+        from spacecraft mission design, lunar lander operations, and X-band link budgets
+        to RF ground-station hardware, structural analysis, and numerical simulation.
       </p>
       <div class="hero-ctas fade-up delay-3">
         <a href="#projects" class="btn-primary">View Work</a>
@@ -1048,24 +1089,31 @@
     <div class="about-bio">
       <p>
         I'm <strong>Kai Hori</strong>, a dual-degree Aerospace and Mechanical Engineering
-        student at <strong>UC Davis</strong> focused on spacecraft systems engineering,
-        mission design, communications, and applied hardware development.
+        graduate of <strong>UC Davis</strong> focused on spacecraft systems engineering,
+        mission operations, communications, and applied hardware development.
       </p>
       <p>
-        I work across the full arc of an engineering problem — from spacecraft link budgets,
+        I'm currently a <strong>Mission Test &amp; Operations Intern at ispace, inc.</strong> in Tokyo,
+        developing command-and-telemetry procedures and operator telemetry displays for lunar lander
+        operations. I work across the full arc of an engineering problem — from spacecraft link budgets,
         orbital mechanics, and C&amp;DH architecture to RF hardware, structural and aeroelastic
-        analysis, CFD, and GPU-based numerical simulation. Most recently I led the
+        analysis, CFD, and GPU-based numerical simulation. During my senior capstone I led the
         <strong>communications and C&amp;DH subsystem</strong> for ODIN, a Solar Orbiter–inspired
         heliocentric inspection spacecraft.
       </p>
       <p>
-        I'm currently a researcher in the <strong>HRVIP Lab</strong>, contributing to the MOON
-        ground-station concept through QFH antenna development, SDR satellite reception, and
-        automated tracking and decoding. I'm seeking full-time opportunities in spacecraft systems,
-        mission operations, RF/communications, and simulation after graduation in June 2026.
+        I also continue as a researcher in the <strong>HRVIP Lab</strong>, now remotely from Tokyo, on the
+        MOON ground station. What started as a 137 MHz QFH receiver for Meteor LRPT has grown into an
+        L-band GEO station receiving GOES HRIT and Himawari full-disk imagery, and is now moving toward
+        autonomous, closed-loop dish tracking. I'm seeking full-time opportunities in spacecraft systems,
+        mission operations, RF/communications, and simulation.
       </p>
     </div>
     <div class="about-details">
+      <div class="detail-item">
+        <span class="detail-label">Current Role</span>
+        <span class="detail-value">Mission Test &amp; Operations Intern · ispace, inc.</span>
+      </div>
       <div class="detail-item">
         <span class="detail-label">Institution</span>
         <span class="detail-value">University of California, Davis</span>
@@ -1076,11 +1124,11 @@
       </div>
       <div class="detail-item">
         <span class="detail-label">GPA / Graduation</span>
-        <span class="detail-value">3.61 / 4.0 · June 2026</span>
+        <span class="detail-value">3.61 / 4.0 · Graduated June 2026</span>
       </div>
       <div class="detail-item">
         <span class="detail-label">Focus Areas</span>
-        <span class="detail-value">Spacecraft Systems · Communications · Simulation</span>
+        <span class="detail-value">Spacecraft Systems · Mission Operations · Communications · Simulation</span>
       </div>
       <div class="detail-item">
         <span class="detail-label">Languages</span>
@@ -1088,7 +1136,7 @@
       </div>
       <div class="detail-item">
         <span class="detail-label">Location</span>
-        <span class="detail-value">Davis, CA</span>
+        <span class="detail-value">Tokyo, Japan · Open to relocation</span>
       </div>
     </div>
   </div>
@@ -1275,15 +1323,17 @@
 
         <!-- MOON GROUND STATION — FEATURED FULL-WIDTH STORY GALLERY -->
     <div class="project-card span-2">
-      <div class="project-tag">RF Hardware · Satellite Ground Station · Iterative Debugging</div>
-      <div class="project-title">MOON Ground Station — Meteor LRPT Receiver &amp; GEO Pathfinder</div>
+      <div class="project-tag">RF Hardware · Satellite Ground Station · Iterative Debugging · Tracking Control</div>
+      <div class="project-title">MOON Ground Station — From 137 MHz LEO Receiver to Autonomous GEO Station</div>
       <p class="project-desc">
-        MOON is a student-built satellite ground-station effort in the HRVIP Lab. My work focused on
-        turning low-energy 137 MHz Meteor-M2-3/M2-4 downlinks into usable imagery by building and
-        debugging the full receive chain: antenna hardware, SDR configuration, gain staging, filtering,
-        cable shielding, pass planning, demodulation, decoding, and image products. The project evolved
-        from hand-tracked V-dipole tests to a custom QFH antenna, rooftop interference studies, NanoVNA
-        validation, and a next-phase L-band parabolic dish for GEO weather imagery.
+        MOON (Mission Operations &amp; Observation Nexus) is a student-built satellite ground-station effort
+        in the HRVIP Lab. My work started with turning low-energy 137 MHz Meteor-M2-3/M2-4 downlinks into
+        usable imagery by building and debugging the full receive chain: antenna hardware, SDR
+        configuration, gain staging, filtering, cable shielding, pass planning, demodulation, decoding, and
+        image products. The project evolved from hand-tracked V-dipole tests to a custom QFH antenna,
+        rooftop interference studies, and NanoVNA validation, then moved up to L-band: a repurposed
+        DirecTV dish, and a rebuilt 8-ft dish that now receives GOES HRIT and Himawari full-disk imagery.
+        The current phase is closed-loop actuator control so the 8-ft dish can point itself.
       </p>
       <div class="project-tools">
         <span class="tool-badge">RTL-SDR V4</span>
@@ -1301,6 +1351,11 @@
         <span class="tool-badge">8-ft Mesh Dish</span>
         <span class="tool-badge">GOES HRIT</span>
         <span class="tool-badge">Himawari AHI</span>
+        <span class="tool-badge">Polar Mount</span>
+        <span class="tool-badge">Linear Actuator</span>
+        <span class="tool-badge">Arduino</span>
+        <span class="tool-badge">Python</span>
+        <span class="tool-badge">SGP4 / TLE</span>
       </div>
       <div class="project-docs">
         <a href="https://docs.google.com/document/d/1ly69OA6XXiGWTOXHYI4hj4g3MsM5K8_wVmu6nx5stwM/view?usp=sharing" class="doc-link" target="_blank" rel="noopener noreferrer">MOON Full Project Log</a>
@@ -1546,10 +1601,10 @@
             <p>
               An early pass through the dish and cantenna feed produced a false-color ABI composite
               showing weather over the Pacific and the North American coastline. Visible horizontal
-              banding points to sync or timing issues still being worked out in the L-band chain — the
-              same kind of dropout-as-diagnostic approach used earlier in the QFH debugging.
+              banding pointed to sync or timing issues in the L-band chain — the same kind of
+              dropout-as-diagnostic approach used earlier in the QFH debugging, later resolved in Phase 3.
             </p>
-            <span class="story-outcome">Result: first full-disk GEO image, sync tuning still in progress</span>
+            <span class="story-outcome">Result: first full-disk GEO image, banding resolved in Phase 3</span>
           </div>
         </article>
 
@@ -1700,9 +1755,103 @@
         </article>
       </div>
 
+      <!-- PHASE 4 — CLOSED-LOOP ACTUATOR TRACKING FOR THE 8-FT DISH -->
+      <div class="qfh-story-intro">
+        <div class="qfh-story-kicker">Phase 4 · Autonomous Pointing — Closed-Loop Actuator Control (in progress)</div>
+        <p>
+          With reception proven, the next step is giving the 8-ft dish its own pointing authority. The
+          240&nbsp;cm C/Ku reflector sits on a true polar mount driven by an HTS TVRO linear actuator, so the
+          control problem is not "set an elevation angle": the actuator rotates the dish about a tilted
+          polar axis, and every target has to be expressed as a drive angle on that axis. The controller is
+          being built and verified on the bench, before the dish goes back up, so that sensor behavior and
+          calibration are known quantities at installation. I'm continuing this work remotely from Tokyo
+          with Luis Nuñez Lopez on site.
+        </p>
+      </div>
+      <div class="spec-strip">
+        <div class="spec-cell">
+          <div class="spec-value">~32.2°</div>
+          <div class="spec-label">Polar axis tilt<br>(Davis, CA)</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-value">~6.3°</div>
+          <div class="spec-label">Declination<br>offset</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-value">~15.2°</div>
+          <div class="spec-label">GOES-18 actuator<br>drive angle</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-value">90.8 cm</div>
+          <div class="spec-label">Cantenna focal<br>distance</div>
+        </div>
+      </div>
+
+      <div class="story-grid">
+        <article class="story-card text-only">
+          <div class="story-copy">
+            <div class="story-step">22 · Mount geometry</div>
+            <h4>The first correction: a polar mount is not an elevation hinge.</h4>
+            <p>
+              The original actuator math treated the dish like an az/el mount and targeted GOES-18's
+              ~42.7° elevation. Working through the mount geometry showed the actuator actually drives
+              east-west rotation about the polar axis, so the correct target is the ~15.2° difference
+              between the sub-satellite and observer longitudes. Pole tilt and declination offset are set
+              once mechanically; the actuator only has to resolve the hour-angle axis.
+            </p>
+            <span class="story-outcome">Fix: drive angle = longitude difference, not elevation</span>
+          </div>
+        </article>
+
+        <article class="story-card text-only">
+          <div class="story-copy">
+            <div class="story-step">23 · Position sensing</div>
+            <h4>Opening the actuator rewrote the sensing architecture.</h4>
+            <p>
+              Inspecting the actuator board showed cam-driven limit switches at the travel extremes and a
+              magnet plus reed-switch pulse sensor, not a potentiometer. That ruled out analog position
+              reads, so the controller was redesigned around a homing routine (retract to the limit switch,
+              zero the count), interrupt-driven pulse counting with a 3&nbsp;ms debounce, and a measured
+              pulses-per-mm calibration constant.
+            </p>
+            <span class="story-outcome">Redesign: homing + pulse counting replaces analog feedback</span>
+          </div>
+        </article>
+
+        <article class="story-card text-only">
+          <div class="story-copy">
+            <div class="story-step">24 · Pointing software</div>
+            <h4>A Python controller turns orbital elements into actuator pulse targets.</h4>
+            <p>
+              The controller fetches current TLEs from CelesTrak (with a hardcoded fallback), propagates with
+              SGP4, converts the look angle into polar-mount drive angle, and commands a pulse target to the
+              Arduino. An interactive geometry calculator (law-of-cosines hinge model) backs the
+              actuator-length math. SatDump is deliberately kept outside the control loop for now so pointing
+              can be validated on its own.
+            </p>
+            <span class="story-outcome">Build: TLE → SGP4 → drive angle → pulse target</span>
+          </div>
+        </article>
+
+        <article class="story-card text-only">
+          <div class="story-copy">
+            <div class="story-step">25 · Bench verification &amp; fine pointing</div>
+            <h4>Hardware verified first, then SNR closes the last fraction of a degree.</h4>
+            <p>
+              The actuator motor was confirmed on a bench supply at 20&nbsp;V / 1&nbsp;A before any control
+              code ran, and a dedicated sensor test sketch logs pulse count, elapsed time, and pulse rate over
+              serial. On top of coarse TLE pointing, Luis and I are implementing a rotary-encoder feedback
+              loop driven by live signal SNR to peak the dish on the downlink during acquisition.
+            </p>
+            <span class="story-outcome">Status: bench testing, travel-extreme calibration next</span>
+          </div>
+        </article>
+      </div>
+
       <p style="font-family:var(--mono);font-size:10.5px;color:var(--text-dim);letter-spacing:0.02em;line-height:1.6;margin-top:1rem;max-width:680px;">
-        Next up for this dish: a motorized az/el actuator to give the mount its own pointing authority,
-        moving it from manual aiming toward a fully autonomous passive ground segment.
+        Next up: capture pulse counts at full retraction and extension to set the calibration constant,
+        remount the dish, and close the loop between the Python controller and live Arduino serial data —
+        moving MOON from manual aiming toward a fully autonomous passive ground segment.
       </p>
     </div>
 
@@ -2138,17 +2287,17 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
 
     <div class="exp-item">
       <div class="exp-meta">
-        <div class="exp-period">Apr 2026 –<br>Present</div>
-        <div class="exp-type">Capstone</div>
+        <div class="exp-period">Oct 2026 –<br>Present</div>
+        <div class="exp-type">Internship</div>
       </div>
       <div class="exp-content">
-        <div class="exp-role">Communications &amp; C&amp;DH Lead</div>
-        <div class="exp-org">ODIN Spacecraft Inspection Mission · UC Davis</div>
+        <div class="exp-role">Mission Test &amp; Operations Intern</div>
+        <div class="exp-org">ispace, inc. · Tokyo, Japan</div>
         <div class="exp-desc">
           <ul>
-            <li>Lead the communications, C&amp;DH, and ground-control design for a Solar Orbiter–inspired heliocentric inspection spacecraft.</li>
-            <li>Develop X-band link budgets, antenna trades, data and housekeeping budgets, mission-mode downlink timelines, and contact-window analyses.</li>
-            <li>Coordinate with power and payload teams and document the work through design reviews in MATLAB, FreeFlyer, Excel, and LaTeX.</li>
+            <li>Develop standardized Python command-and-telemetry procedures for lunar lander operations, verifying spacecraft responses against expected telemetry.</li>
+            <li>Build Grafana telemetry displays for mission-specific scenarios to support real-time operator situational awareness.</li>
+            <li>Participate in cross-team spacecraft design discussions, representing operations constraints to subsystem engineers.</li>
           </ul>
         </div>
       </div>
@@ -2160,13 +2309,31 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
         <div class="exp-type">Research</div>
       </div>
       <div class="exp-content">
-        <div class="exp-role">Undergraduate Researcher</div>
-        <div class="exp-org">HRVIP Lab · MOON Initiative · UC Davis</div>
+        <div class="exp-role">Research Assistant</div>
+        <div class="exp-org">HRVIP Lab · MOON Initiative · UC Davis · Remote from Tokyo since Sep 2026</div>
         <div class="exp-desc">
           <ul>
-            <li>Develop ground-station capability for the Mission Operations &amp; Observation Nexus (MOON) under Prof. Robinson.</li>
-            <li>Build QFH antenna hardware and autonomous satellite tracking, reception, and image-processing workflows for LEO and GEO satellites.</li>
-            <li>Support the design of a university mission-operations facility for real-time reception, decoding, and analysis.</li>
+            <li>Develop ground-station capability for the Mission Operations &amp; Observation Nexus (MOON) under Prof. Robinson, from a 137 MHz QFH receive chain for Meteor LRPT to an L-band GEO station receiving GOES HRIT (1694.1 MHz, 13 dB SNR) and Himawari AHI.</li>
+            <li>Rebuilt an 8-ft polar-mount dish with a handmade cantenna feed; building closed-loop linear-actuator pointing with Arduino pulse-count sensing and a Python SGP4/TLE controller.</li>
+            <li>Coordinate remotely with the on-site team through weekly development meetings and written progress updates, supporting the design of a university mission-operations facility.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Apr 2026 –<br>Jun 2026</div>
+        <div class="exp-type">Capstone</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Communications &amp; C&amp;DH Lead</div>
+        <div class="exp-org">ODIN Spacecraft Inspection Mission · UC Davis</div>
+        <div class="exp-desc">
+          <ul>
+            <li>Led the communications, C&amp;DH, and ground-control design for a Solar Orbiter–inspired heliocentric inspection spacecraft.</li>
+            <li>Developed X-band link budgets, antenna trades, data and housekeeping budgets, mission-mode downlink timelines, and contact-window analyses.</li>
+            <li>Coordinated with power and payload teams and documented the work through design reviews in MATLAB, FreeFlyer, Excel, and LaTeX.</li>
           </ul>
         </div>
       </div>
@@ -2262,6 +2429,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
         <span class="skill-tag">XFoil</span>
         <span class="skill-tag">OpenVSP</span>
         <span class="skill-tag">Unity</span>
+        <span class="skill-tag">Grafana</span>
       </div>
     </div>
 
@@ -2284,6 +2452,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
         <span class="skill-tag">C#</span>
         <span class="skill-tag">MATLAB</span>
         <span class="skill-tag">HLSL</span>
+        <span class="skill-tag">Arduino (C++)</span>
         <span class="skill-tag">Fortran</span>
       </div>
     </div>
@@ -2293,6 +2462,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
       <div class="skill-tags">
         <span class="skill-tag">Orbital Mechanics</span>
         <span class="skill-tag">Link Budgets</span>
+        <span class="skill-tag">Mission Operations</span>
         <span class="skill-tag">Aeroelasticity</span>
         <span class="skill-tag">Stability & Control</span>
         <span class="skill-tag">Structural Analysis</span>
@@ -2306,7 +2476,10 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
       <div class="skill-tags">
         <span class="skill-tag">RTL-SDR</span>
         <span class="skill-tag">QFH Antenna</span>
+        <span class="skill-tag">Parabolic Feeds</span>
+        <span class="skill-tag">NanoVNA</span>
         <span class="skill-tag">SatDump</span>
+        <span class="skill-tag">Linear Actuators</span>
         <span class="skill-tag">Milling / Lathing</span>
         <span class="skill-tag">CNC</span>
         <span class="skill-tag">Soldering</span>
@@ -2336,9 +2509,10 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
   </div>
   <div class="contact-inner">
     <div class="contact-text">
-      Looking for full-time opportunities in spacecraft systems, mission operations,
-      RF/communications, simulation, and applied aerospace engineering. Feel free to
-      reach out for collaborations, research discussions, or engineering opportunities.
+      Currently based in Tokyo and looking for full-time opportunities in spacecraft systems,
+      mission operations, RF/communications, simulation, and applied aerospace engineering.
+      Open to relocation. Feel free to reach out for collaborations, research discussions,
+      or engineering opportunities.
     </div>
     <div class="contact-links">
       <a href="mailto:horipapa0613@gmail.com" class="contact-link">
