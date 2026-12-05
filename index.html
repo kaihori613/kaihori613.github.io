@@ -1945,179 +1945,77 @@
       </div>
 
       <div class="story-grid">
-        <article class="story-card text-only">
-          <div class="story-copy">
-            <div class="story-step">22 · Mount geometry</div>
-            <h4>The first correction: a polar mount is not an elevation hinge.</h4>
-            <p>
-              The original actuator math treated the dish like an az/el mount and targeted GOES-18's
-              ~42.7° elevation. Working through the mount geometry showed the actuator actually drives
-              east-west rotation about the polar axis, so the correct target is the ~15.2° difference
-              between the sub-satellite and observer longitudes. Pole tilt and declination offset are set
-              once mechanically; the actuator only has to resolve the hour-angle axis.
-            </p>
-            <span class="story-outcome">Fix: drive angle = longitude difference, not elevation</span>
-          </div>
-        </article>
-
-        <article class="story-card text-only">
-          <div class="story-copy">
-            <div class="story-step">23 · Position sensing</div>
-            <h4>Opening the actuator rewrote the sensing architecture.</h4>
-            <p>
-              Inspecting the actuator board showed cam-driven limit switches at the travel extremes and a
-              magnet plus reed-switch pulse sensor, not a potentiometer. That ruled out analog position
-              reads, so the controller was redesigned around a homing routine (retract to the limit switch,
-              zero the count), interrupt-driven pulse counting with a 3&nbsp;ms debounce, and a measured
-              pulses-per-mm calibration constant.
-            </p>
-            <span class="story-outcome">Redesign: homing + pulse counting replaces analog feedback</span>
-          </div>
-        </article>
-
-        <article class="story-card text-only">
-          <div class="story-copy">
-            <div class="story-step">24 · Pointing software</div>
-            <h4>A Python controller turns orbital elements into actuator pulse targets.</h4>
-            <p>
-              The controller fetches current TLEs from CelesTrak (with a hardcoded fallback), propagates with
-              SGP4, converts the look angle into polar-mount drive angle, and commands a pulse target to the
-              Arduino. An interactive geometry calculator (law-of-cosines hinge model) backs the
-              actuator-length math. SatDump is deliberately kept outside the control loop for now so pointing
-              can be validated on its own.
-            </p>
-            <span class="story-outcome">Build: TLE → SGP4 → drive angle → pulse target</span>
-          </div>
-        </article>
-
-        <article class="story-card text-only">
-          <div class="story-copy">
-            <div class="story-step">25 · Bench verification &amp; fine pointing</div>
-            <h4>Hardware verified first, then SNR closes the last fraction of a degree.</h4>
-            <p>
-              The actuator motor was confirmed on a bench supply at 20&nbsp;V / 1&nbsp;A before any control
-              code ran, and a dedicated sensor test sketch logs pulse count, elapsed time, and pulse rate over
-              serial. On an actuator this old, though, the built-in pulse feedback proved unreliable as a
-              position reference, which led to the encoder-based loop below.
-            </p>
-            <span class="story-outcome">Result: motor verified, built-in feedback ruled out</span>
-          </div>
-        </article>
-
         <article class="story-card">
-          <a href="assets/moon_encoder_mount_v1.jpg" target="_blank" rel="noopener">
-            <img src="assets/moon_encoder_mount_v1.jpg" alt="First 3D-printed encoder mount: a long curved bracket with the encoder board bolted to its end" loading="lazy">
+          <a href="assets/moon_pid_bench_setup.jpg" target="_blank" rel="noopener">
+            <img src="assets/moon_pid_bench_setup.jpg" alt="Lab bench with the actuator controller and laptops in front of the 8-ft mesh dish on its polar mount" loading="lazy">
           </a>
           <div class="story-copy">
-            <div class="story-step">26 · Encoder mount, first print</div>
-            <h4>The actuator's own feedback couldn't be trusted, so the angle had to be measured at the pivot.</h4>
+            <div class="story-step">22 · Mount geometry &amp; pointing software</div>
+            <h4>A polar mount is not an elevation hinge, and the software had to know that.</h4>
             <p>
-              The HTS actuator is old enough that its built-in feedback isn't a reliable position reference.
-              The fix was to stop inferring the dish angle from the actuator and read it directly with an
-              AS5600 magnetic rotary encoder on the pivot. The first printed mount carried the encoder board
-              at the end of a long curved arm, which the next revision tightened into a compact housing.
+              The original actuator math treated the dish like an az/el mount and targeted GOES-18's ~42.7°
+              elevation. Working through the geometry showed the actuator drives east-west rotation about the
+              polar axis, so the real target is the ~15.2° longitude difference; pole tilt and declination
+              are set once mechanically. A Python host tool now turns TLEs (SGP4) or a GEO slot into that
+              drive angle and sends it to the controller over USB, and an SNR-peaking loop that closes on
+              live SDR signal strength is complete and tested in simulation.
             </p>
-            <span class="story-outcome">Prototype: encoder angle replaces actuator pulse counts</span>
+            <span class="story-outcome">Build: satellite position → drive angle → controller</span>
           </div>
         </article>
 
         <article class="story-card">
-          <a href="assets/moon_encoder_housing_cad.jpg" target="_blank" rel="noopener">
-            <img src="assets/moon_encoder_housing_cad.jpg" alt="CAD model of the compact encoder housing with a curved limit-switch arc beside it on the mount arm" loading="lazy">
-          </a>
-          <div class="story-copy">
-            <div class="story-step">27 · Housing redesign in CAD</div>
-            <h4>A compact housing, plus a limit-switch arc that was later removed.</h4>
-            <p>
-              The second revision was modeled in CAD around the mount arm: a stiff box housing that holds the
-              encoder over the pivot, and a curved arc carrying two microswitches as ±15° travel limits on
-              top of the actuator's internal cams. The switches were built, bench-tested and wired into the
-              firmware, then dropped from the design once the controller could detect the cam stops from the
-              encoder alone (card 31).
-            </p>
-            <span class="story-outcome">Iteration: rigid housing; switch arc later dropped</span>
-          </div>
-        </article>
-
-        <article class="story-card">
-          <video autoplay muted loop playsinline preload="metadata" poster="assets/moon_encoder_pid_demo_poster.jpg" aria-label="3D-printed rotary encoder housing on the 8-ft dish mount, turning as the actuator drives the dish">
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/moon_encoder_pid_demo_poster.jpg" aria-label="Earlier printed encoder housing with a limit-switch arc on the dish mount, turning as the actuator drives the dish">
             <source src="assets/moon_encoder_pid_demo.mp4" type="video/mp4">
           </video>
           <div class="story-copy">
-            <div class="story-step">28 · Printed housing on the dish</div>
-            <h4>The redesigned housing reads the dish angle on the real mount.</h4>
+            <div class="story-step">23 · Position sensing, first encoder housing</div>
+            <h4>The actuator's own feedback couldn't be trusted, so the angle is read at the pivot.</h4>
             <p>
-              The printed housing went onto the 8-ft dish's mount, with the encoder turning with the pivot as
-              the actuator drives the dish. This is the angle signal every later calibration and control
-              step is built on.
+              The first plan counted the actuator's internal reed-switch pulses after a homing move. On an
+              actuator this old, that feedback proved unreliable, so the dish angle is now read directly by an
+              AS5600 magnetic rotary encoder on the pivot. The first printed housing, designed in CAD, also
+              carried a curved arc of mechanical limit switches for ±15° travel limits. The switches did
+              not work reliably on the mount, so end-of-travel detection moved into software.
             </p>
-            <span class="story-outcome">Result: direct angle feedback on the real mount</span>
+            <span class="story-outcome">Iteration: reed pulses → absolute encoder; switches → software</span>
           </div>
         </article>
 
         <article class="story-card">
-          <a href="assets/moon_pid_control_board.jpg" target="_blank" rel="noopener">
-            <img src="assets/moon_pid_control_board.jpg" alt="Arduino-compatible board, motor driver and breadboard controls for the dish actuator on a printed base plate" loading="lazy">
+          <a href="assets/moon_encoder_mount_current.jpg" target="_blank" rel="noopener">
+            <img src="assets/moon_encoder_mount_current.jpg" alt="Current swept 3D-printed encoder mount with the encoder board bolted to its end" loading="lazy">
           </a>
           <div class="story-copy">
-            <div class="story-step">29 · PID angle control</div>
-            <h4>A PID loop on encoder angle drives the actuator to a commanded position.</h4>
+            <div class="story-step">24 · Current mount &amp; final firmware</div>
+            <h4>A swept printed mount and Luis's firmware hold the dish at a commanded angle.</h4>
             <p>
-              The controller board pairs an Arduino-compatible microcontroller with a motor driver for the
-              actuator, plus panel push-buttons for manual jog. A 50&nbsp;Hz PID loop compares the commanded
-              angle with the encoder reading, slows the dish inside 1.5° of the target, and stops within a
-              0.25° deadband. Gains can be tuned live over serial and saved to EEPROM.
-            </p>
-            <span class="story-outcome">Build: 50 Hz PID on measured dish angle</span>
-          </div>
-        </article>
-
-        <article class="story-card text-only">
-          <div class="story-copy">
-            <div class="story-step">30 · Motor driver failure</div>
-            <h4>Two L298N bridges burned out before the driver was replaced.</h4>
-            <p>
-              Both channels of the original L298N driver failed the same way, on two different boards. The
-              part was inside its voltage rating; what killed it was current and heat from driving the jack
-              at 25&nbsp;V through a 2&nbsp;A-per-channel package on a small heatsink, with back-EMF on every
-              direction reversal. The controller moved to a BTS7960 (HW-039) high-current bridge, with a note
-              to measure stall current before trusting any driver at that rail.
-            </p>
-            <span class="story-outcome">Fix: L298N retired, BTS7960 high-current driver</span>
-          </div>
-        </article>
-
-        <article class="story-card text-only">
-          <div class="story-copy">
-            <div class="story-step">31 · Final firmware (Luis Nuñez Lopez)</div>
-            <h4>The firmware Luis wrote calibrates itself and protects the hardware.</h4>
-            <p>
-              Luis Nuñez Lopez rewrote the controller as controller_final, now the official firmware
-              and the version running on the dish. It calibrates itself by driving to the actuator's
-              internal cam stops at each end, measuring the travel in encoder counts, and centring 0° between
-              them. It rejects a sweep that doesn't match the real ±59° travel. It cuts the motor on a stall,
-              on lost encoder readings, or on the kill switch, and a watchdog resets the board if the code
-              hangs. With stall detection marking the ends of travel, the limit switches were removed.
+              The swept mount above is the version on the dish now. Luis Nuñez Lopez wrote the final
+              firmware, controller_final: a 50&nbsp;Hz PID loop on encoder angle that slows inside 1.5° and
+              stops within a 0.25° deadband. It calibrates itself by driving to the actuator's internal
+              cam stops, which it detects when the encoder stops moving, and centres 0° between them. It
+              cuts the motor on a stall, on lost encoder readings, or on the kill switch, and a watchdog
+              resets the board if the code hangs.
             </p>
             <span class="story-outcome">Status: official firmware, holding angle on the dish</span>
           </div>
         </article>
 
-        <article class="story-card wide">
-          <a href="assets/moon_pid_bench_setup.jpg" target="_blank" rel="noopener">
-            <img src="assets/moon_pid_bench_setup.jpg" alt="Lab bench with the actuator controller and laptops in front of the 8-ft mesh dish" loading="lazy">
+        <article class="story-card">
+          <a href="assets/moon_pid_control_board.jpg" target="_blank" rel="noopener">
+            <img src="assets/moon_pid_control_board.jpg" alt="Arduino-compatible board, motor driver and panel buttons for the dish actuator on a printed base plate" loading="lazy">
           </a>
           <div class="story-copy">
-            <div class="story-step">32 · Lab integration</div>
-            <h4>Developed right beside the 8-ft dish it drives.</h4>
+            <div class="story-step">25 · Controller hardware</div>
+            <h4>Bench-verified electronics, and a motor driver that had to be replaced.</h4>
             <p>
-              The controller was developed in the lab right beside the dish, with the encoder on the real
-              mount and actuator rather than a stand-in bench motor. On the host side, a Python tool computes
-              where a geostationary satellite sits from the station's coordinates and sends the target angle
-              over USB, and an SNR-peaking loop closes on live signal strength from the SDR. That loop is
-              complete and tested in simulation, but has not yet run on the dish.
+              The actuator motor was confirmed on a bench supply before any control code ran. The board pairs
+              an Arduino-compatible microcontroller with the motor driver, panel buttons for jogging the dish
+              without a laptop, and a kill switch. Both channels of the original L298N driver burned out, on
+              two separate boards, from current and heat driving the jack at 25&nbsp;V, so the controller
+              moved to a BTS7960 (HW-039) high-current bridge.
             </p>
-            <span class="story-outcome">Status: angle hold working, SNR peaking next on hardware</span>
+            <span class="story-outcome">Fix: L298N retired, BTS7960 high-current driver</span>
           </div>
         </article>
       </div>
