@@ -655,6 +655,14 @@
 
   .story-card a:hover img { opacity: 0.84; }
 
+  .story-card video {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    background: #000;
+  }
+
   .story-copy {
     padding: 1.25rem 1.35rem 1.4rem;
   }
@@ -704,7 +712,7 @@
 
   .story-card.wide img { height: 100%; min-height: 300px; }
 
-  /* Text-only story cards (Phase 4 — no photos yet) */
+  /* Text-only story cards (Phase 4) */
   .story-card.text-only {
     grid-template-rows: 1fr;
     border-top: 2px solid rgba(240,160,48,0.35);
@@ -1092,7 +1100,7 @@
     .gallery img { height: 170px; }
     .story-grid { grid-template-columns: 1fr; }
     .story-card.wide { grid-column: auto; grid-template-columns: 1fr; }
-    .story-card img, .story-card.wide img { height: 210px; min-height: 0; }
+    .story-card img, .story-card.wide img, .story-card video { height: 210px; min-height: 0; }
     .spec-strip { grid-template-columns: 1fr 1fr; }
     .lband-photo-grid { grid-template-columns: 1fr; }
     .skills-grid { grid-template-columns: 1fr 1fr; }
@@ -1499,6 +1507,8 @@
         <span class="tool-badge">Polar Mount</span>
         <span class="tool-badge">Linear Actuator</span>
         <span class="tool-badge">Arduino</span>
+        <span class="tool-badge">Rotary Encoder</span>
+        <span class="tool-badge">PID Control</span>
         <span class="tool-badge">Python</span>
         <span class="tool-badge">SGP4 / TLE</span>
       </div>
@@ -1985,18 +1995,70 @@
             <p>
               The actuator motor was confirmed on a bench supply at 20&nbsp;V / 1&nbsp;A before any control
               code ran, and a dedicated sensor test sketch logs pulse count, elapsed time, and pulse rate over
-              serial. On top of coarse TLE pointing, Luis and I are implementing a rotary-encoder feedback
-              loop driven by live signal SNR to peak the dish on the downlink during acquisition.
+              serial. On an actuator this old, though, the built-in pulse feedback proved unreliable as a
+              position reference, which led to the encoder-based loop below.
             </p>
-            <span class="story-outcome">Status: bench testing, travel-extreme calibration next</span>
+            <span class="story-outcome">Result: motor verified, built-in feedback ruled out</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/moon_encoder_pid_demo_poster.jpg" aria-label="3D-printed rotary encoder housing on the 8-ft dish mount, turning as the actuator drives the dish">
+            <source src="assets/moon_encoder_pid_demo.mp4" type="video/mp4">
+          </video>
+          <div class="story-copy">
+            <div class="story-step">26 · Rotary encoder feedback</div>
+            <h4>The dish angle is now measured directly, not inferred from the actuator.</h4>
+            <p>
+              The HTS actuator is old enough that its own feedback isn't reliable, so it cannot be trusted
+              as a position reference. Instead, a rotary encoder in a 3D-printed housing
+              on the mount reads the dish's angle directly, with microswitches on a printed arc marking the
+              ends of travel. The encoder is used both to calibrate the angle range and as the feedback
+              signal for pointing.
+            </p>
+            <span class="story-outcome">Redesign: encoder angle replaces actuator pulse counts</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/moon_pid_control_board.jpg" target="_blank" rel="noopener">
+            <img src="assets/moon_pid_control_board.jpg" alt="Arduino-compatible board, motor driver and breadboard controls for the dish actuator on a printed base plate" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">27 · PID angle control</div>
+            <h4>A PID loop on encoder angle drives the actuator to a commanded position.</h4>
+            <p>
+              The controller board pairs an Arduino-compatible microcontroller with a motor driver for the
+              actuator, plus breadboard push-buttons for manual jog and test commands. The PID loop compares
+              the commanded drive angle with the encoder reading and sets the motor drive from the error, so
+              the dish is driven to and held at the target angle.
+            </p>
+            <span class="story-outcome">Build: closed-loop PID on measured dish angle</span>
+          </div>
+        </article>
+
+        <article class="story-card wide">
+          <a href="assets/moon_pid_bench_setup.jpg" target="_blank" rel="noopener">
+            <img src="assets/moon_pid_bench_setup.jpg" alt="Lab bench with the actuator controller and laptops in front of the 8-ft mesh dish" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">28 · Lab integration</div>
+            <h4>Developed right beside the 8-ft dish it drives.</h4>
+            <p>
+              The controller was developed in the lab right beside the dish, with the encoder mounted on the
+              real mount and actuator rather than a stand-in bench motor.
+              With angle control working, the Python TLE/SGP4 controller only has to send a target drive
+              angle; the PID loop handles getting the dish there and holding it.
+            </p>
+            <span class="story-outcome">Status: angle control working, remount and live tracking next</span>
           </div>
         </article>
       </div>
 
       <p style="font-family:var(--mono);font-size:10.5px;color:var(--text-dim);letter-spacing:0.02em;line-height:1.6;margin-top:1rem;max-width:680px;">
-        Next up: capture pulse counts at full retraction and extension to set the calibration constant,
-        remount the dish, and close the loop between the Python controller and live Arduino serial data —
-        moving MOON from manual aiming toward a fully autonomous passive ground segment.
+        Next up: remount the dish, connect the Python TLE/SGP4 controller to the encoder-based PID loop,
+        and peak pointing on live downlink SNR, moving MOON from manual aiming toward a fully autonomous
+        passive ground segment.
       </p>
     </div>
 
@@ -2461,7 +2523,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
         <div class="exp-desc">
           <ul>
             <li>Develop ground-station capability for the Mission Operations &amp; Observation Nexus (MOON) under Prof. Robinson, from a 137 MHz QFH receive chain for Meteor LRPT to an L-band GEO station receiving GOES HRIT (1694.1 MHz, 13 dB SNR) and Himawari AHI.</li>
-            <li>Rebuilt an 8-ft polar-mount dish with a handmade cantenna feed; building closed-loop linear-actuator pointing with Arduino pulse-count sensing and a Python SGP4/TLE controller.</li>
+            <li>Rebuilt an 8-ft polar-mount dish with a handmade cantenna feed; built closed-loop PID pointing for the linear actuator using a rotary encoder for angle calibration and feedback, driven by a Python SGP4/TLE controller.</li>
             <li>Coordinate remotely with the on-site team through weekly development meetings and written progress updates, supporting the design of a university mission-operations facility.</li>
           </ul>
         </div>
