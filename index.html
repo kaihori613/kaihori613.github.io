@@ -444,6 +444,29 @@
   }
 
 
+  .ispace-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin: 1rem 0 1.25rem;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .ispace-points li { padding-left: 1.4rem; position: relative; }
+
+  .ispace-points li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+    font-family: var(--mono);
+  }
+
+  .ispace-points strong { color: var(--text); font-weight: 600; }
+
   /* ispace featured card: three portrait photos of the office display models */
   .ispace-gallery {
     display: grid;
@@ -1147,8 +1170,8 @@
       </p>
       <p>
         I'm currently a <strong>Mission Test &amp; Operations Intern at ispace, inc.</strong> in Tokyo,
-        developing command-and-telemetry procedures and operator telemetry displays for lunar lander
-        operations. I work across the full arc of an engineering problem — from spacecraft link budgets,
+        developing SPELL operations procedures, Yamcs-based tests, and hardware-in-the-loop test setups for
+        the S3-1 lunar lander. I work across the full arc of an engineering problem — from spacecraft link budgets,
         orbital mechanics, and C&amp;DH architecture to RF hardware, structural and aeroelastic
         analysis, CFD, and GPU-based numerical simulation. During my senior capstone I led the
         <strong>communications and C&amp;DH subsystem</strong> for ODIN, a Solar Orbiter–inspired
@@ -1215,18 +1238,34 @@
       <div class="project-title">ispace, inc. — Mission Test &amp; Operations Intern</div>
       <p class="project-desc">
         Since October 2026 I've been a Mission Test &amp; Operations Intern at ispace in Tokyo, a lunar
-        exploration company building commercial landers and rovers. I develop standardized Python
-        command-and-telemetry procedures for lunar lander operations, checking spacecraft responses
-        against expected telemetry, and build Grafana telemetry displays for mission-specific scenarios
-        so operators have real-time situational awareness. I also take part in cross-team spacecraft
-        design discussions, representing operations constraints to subsystem engineers.
+        exploration company building commercial landers and rovers. I work on the operations software
+        for the S3-1 lander alongside my supervisor, who operated ispace's Mission 1 and Mission 2 landers.
       </p>
+      <ul class="ispace-points">
+        <li><strong>SPELL procedure templates.</strong> I develop the core templates operators will build
+          procedures from: sending commands, getting and verifying telemetry (getTM / verify), executing
+          sub-procedures, and raising events. I also meet with the software vendor about the SPELL functions
+          we request from them.</li>
+        <li><strong>Python API and unit tests.</strong> I write Python API functions and unit tests for those
+          templates, run against Yamcs and managed in GitLab.</li>
+        <li><strong>Hardware-in-the-loop testing.</strong> With the AIR team, I help build and configure an HIL
+          test setup that connects SPELL and Grafana to communications hardware such as the transponder.</li>
+        <li><strong>Telemetry displays.</strong> I build Grafana dashboards for mission-specific scenarios so
+          operators have real-time situational awareness.</li>
+        <li><strong>Requirements and subsystem reviews.</strong> I handle operations requirements and sit in on
+          subsystem meetings such as GNC and communications, which has been a great way to see how a whole
+          spacecraft fits together and how engineers across teams work together to get it built.</li>
+      </ul>
       <div class="project-tools">
+        <span class="tool-badge">SPELL</span>
         <span class="tool-badge">Python</span>
+        <span class="tool-badge">Yamcs</span>
+        <span class="tool-badge">GitLab</span>
         <span class="tool-badge">Grafana</span>
+        <span class="tool-badge">Hardware-in-the-Loop</span>
+        <span class="tool-badge">Transponder</span>
         <span class="tool-badge">Command &amp; Telemetry</span>
-        <span class="tool-badge">Operations Procedures</span>
-        <span class="tool-badge">Mission Operations</span>
+        <span class="tool-badge">Requirements</span>
       </div>
 
       <div class="ispace-gallery">
@@ -2400,9 +2439,11 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
         <div class="exp-org">ispace, inc. · Tokyo, Japan</div>
         <div class="exp-desc">
           <ul>
-            <li>Develop standardized Python command-and-telemetry procedures for lunar lander operations, verifying spacecraft responses against expected telemetry.</li>
+            <li>Develop SPELL procedure templates for the S3-1 lunar lander (send command, getTM / verify telemetry, execute procedure, events) with a supervisor who operated Missions 1 and 2, and coordinate with the software vendor on requested SPELL functions.</li>
+            <li>Write Python API functions and unit tests for the templates against Yamcs, managed in GitLab.</li>
+            <li>Build and configure a hardware-in-the-loop test setup with the AIR team, connecting SPELL and Grafana to communications hardware such as the transponder.</li>
             <li>Build Grafana telemetry displays for mission-specific scenarios to support real-time operator situational awareness.</li>
-            <li>Participate in cross-team spacecraft design discussions, representing operations constraints to subsystem engineers.</li>
+            <li>Manage operations requirements and attend subsystem meetings (GNC, communications), representing operations constraints to subsystem engineers.</li>
           </ul>
         </div>
       </div>
