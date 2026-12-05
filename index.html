@@ -444,6 +444,59 @@
   }
 
 
+  /* ispace featured card: three portrait photos of the office display models */
+  .ispace-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 1.5rem;
+  }
+
+  .ispace-gallery figure {
+    margin: 0;
+    background: var(--bg2);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ispace-gallery a { display: block; background: var(--bg3); }
+
+  .ispace-gallery img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.2s;
+  }
+
+  .ispace-gallery a:hover img { opacity: 0.84; }
+
+  .ispace-gallery figcaption {
+    padding: 0.8rem 1rem 1rem;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .ispace-gallery figcaption strong {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.3rem;
+  }
+
+  @media (max-width: 768px) {
+    .ispace-gallery { grid-template-columns: 1fr; }
+    .ispace-gallery img { aspect-ratio: 4 / 3; }
+  }
+
+
   /* Embedded PDF previews: fill the card width while the project grid stays two columns */
   .pdf-preview-compact,
   .poster-preview {
@@ -1150,6 +1203,58 @@
     <div class="section-line"></div>
   </div>
   <div class="projects-grid">
+
+    <div class="project-divider">
+      <span class="project-divider-label">Industry</span>
+      <div class="project-divider-line"></div>
+    </div>
+
+    <!-- ISPACE INTERNSHIP — FEATURED FULL-WIDTH CARD -->
+    <div class="project-card span-2">
+      <div class="project-tag">Internship · Mission Operations · Lunar Landers</div>
+      <div class="project-title">ispace, inc. — Mission Test &amp; Operations Intern</div>
+      <p class="project-desc">
+        Since October 2026 I've been a Mission Test &amp; Operations Intern at ispace in Tokyo, a lunar
+        exploration company building commercial landers and rovers. I develop standardized Python
+        command-and-telemetry procedures for lunar lander operations, checking spacecraft responses
+        against expected telemetry, and build Grafana telemetry displays for mission-specific scenarios
+        so operators have real-time situational awareness. I also take part in cross-team spacecraft
+        design discussions, representing operations constraints to subsystem engineers.
+      </p>
+      <div class="project-tools">
+        <span class="tool-badge">Python</span>
+        <span class="tool-badge">Grafana</span>
+        <span class="tool-badge">Command &amp; Telemetry</span>
+        <span class="tool-badge">Operations Procedures</span>
+        <span class="tool-badge">Mission Operations</span>
+      </div>
+
+      <div class="ispace-gallery">
+        <figure>
+          <a href="assets/ispace_lander_full_scale.jpg" target="_blank" rel="noopener">
+            <img src="assets/ispace_lander_full_scale.jpg" alt="Full-scale ispace lunar lander model on display at the ispace office in Tokyo" loading="lazy">
+          </a>
+          <figcaption><strong>Full-scale lander model</strong>On display at the ispace office in Tokyo.</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/ispace_ultra_lander_1-5.jpg" target="_blank" rel="noopener">
+            <img src="assets/ispace_ultra_lander_1-5.jpg" alt="1:5 scale model of the ispace ULTRA lander for Mission 3" loading="lazy">
+          </a>
+          <figcaption><strong>ULTRA lander · 1:5 scale</strong>Mission 3 lander, scheduled for launch in 2028 (full size 3.6 m tall, 3.3 m wide).</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/ispace_rover_models.jpg" target="_blank" rel="noopener">
+            <img src="assets/ispace_rover_models.jpg" alt="Lunar rover models from ispace's Google Lunar XPRIZE era on display at the office" loading="lazy">
+          </a>
+          <figcaption><strong>Rover models</strong>Rovers from ispace's Google Lunar XPRIZE heritage, displayed at the office.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="project-divider">
+      <span class="project-divider-label">Capstone &amp; Research</span>
+      <div class="project-divider-line"></div>
+    </div>
 
      <!-- ODIN MISSION -->
     <div class="project-card odin-card">
