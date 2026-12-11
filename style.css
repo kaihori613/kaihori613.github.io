@@ -36,35 +36,27 @@ p, li { max-width: 66ch; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Header */
-.site-header { position: sticky; top: 0; z-index: 10; background: var(--ink); color: var(--paper); display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.25rem 2rem; align-items: start; padding: 1rem var(--pad); font-size: 0.875rem; font-weight: 700; letter-spacing: -0.025em; }
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.25rem 2rem; align-items: start; padding: 1rem var(--pad); font-size: 0.875rem; font-weight: 700; letter-spacing: -0.025em; }
 .site-header a { display: inline-block; padding: 0.25rem 0; text-decoration: none; }
 .site-header .name { font-size: 0.75rem; line-height: 1.25; text-transform: uppercase; justify-self: start; width: 5.25rem; }
 .site-header .name i { font-style: normal; }
 .site-header .name span { display: flex; justify-content: space-between; }
 .site-header .clock { padding: 0.25rem 0; }
-.site-header .clock [data-clock] { color: #c3d3ee; margin-right: 0.75rem; }
+.site-header .clock [data-clock] { color: var(--grey); margin-right: 0.75rem; }
 .site-header nav { justify-self: end; }
 .site-header ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; }
 .site-header a, .site-footer a { transition: color 150ms ease-out; }
-.site-header a:hover { color: #c3d3ee; }
-.site-header :focus-visible { outline-color: var(--paper); }
+.site-header a:hover { color: #4a6fb0; }
 .site-header [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 html { scroll-padding-top: 5rem; }
 
-/* Home: oversized name over an index of the work, with a satellite on an orbit line */
-.hero { overflow: hidden; }
-.hero-top { position: relative; isolation: isolate; height: 24vw; min-height: 11rem; overflow: hidden; display: flex; align-items: center; }
-.hero-index { position: absolute; inset: 0.75rem var(--pad); columns: 11rem; column-gap: 1.5rem; column-fill: auto; overflow: hidden; font-size: 0.75rem; line-height: 1.15; color: #8da4c9; }
-.hero-index span { display: block; white-space: nowrap; overflow: hidden; }
-.hero h1 { position: relative; width: 100%; text-align: center; font-size: 23.6vw; line-height: 0.8; letter-spacing: -0.05em; text-transform: uppercase; white-space: nowrap; color: #3273cf; mix-blend-mode: multiply; }
-.hero-orbit { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 2.5; pointer-events: none; }
-.hero-sat { position: absolute; left: 0; top: 0; width: clamp(4.5rem, 9vw, 8rem); fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; visibility: hidden; pointer-events: none; overflow: visible; }
-.hero-sat .line { fill: none; stroke-width: 2; }
-.hero-title { max-width: none; padding: 1.5rem var(--pad) 0.2em; font-size: clamp(1.75rem, 0.75rem + 4vw, 4.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
-.hero-title span { color: #3273cf; }
+/* Home: full-width name */
+.hero { padding: 1.5rem 0 0; overflow: hidden; }
+.hero h1 { margin-left: calc(var(--pad) - 0.07em); font-size: calc((100vw - 2 * var(--pad)) / 4.02); line-height: 0.8; letter-spacing: -0.05em; text-transform: uppercase; white-space: nowrap; }
+.hero-title { max-width: none; padding: 1.75rem var(--pad) 0; font-size: clamp(1.375rem, 1rem + 1.6vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; }
 
 /* Home: short introduction */
-.hello { display: grid; grid-template-columns: 11fr 9fr; gap: 2rem clamp(2rem, 8vw, 7.5rem); padding: 2.5rem var(--pad) 3rem; align-items: start; }
+.hello { display: grid; grid-template-columns: 11fr 9fr; gap: 2rem clamp(2rem, 8vw, 7.5rem); padding: 1.75rem var(--pad) 3rem; align-items: start; }
 .hello .bio { font-size: 1.125rem; line-height: 1.45; }
 .hello .bio + p { margin-top: 1rem; }
 .hello .bio + p a { display: inline-block; padding: 0.25rem 0; }
@@ -213,8 +205,6 @@ pre { margin: 0.5rem 0 1rem; padding: 1.25rem; overflow: auto; background: var(-
   .site-header nav { justify-self: start; }
   .site-header { padding-block: 0.625rem; }
   .work { padding-top: 2.5rem; }
-  .hero-top { height: 40vw; }
-  .hero-index { columns: 8.5rem; }
   .hello dl > div { grid-template-columns: minmax(0, 1fr); }
   .work h3, .work .kind { text-align: left; }
   .statement p.big { text-indent: 0; line-height: 1.1; }
