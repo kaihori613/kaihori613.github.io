@@ -33,3 +33,14 @@ if (badge && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     p.addEventListener('mouseleave', () => badge.classList.remove('on'));
   });
 }
+
+// Davis marker on the Earth picture: hover, tap or press Enter to show the note.
+const pin = document.querySelector('.pin');
+if (pin) {
+  const button = pin.querySelector('button');
+  const set = (open) => { button.setAttribute('aria-expanded', open); pin.classList.toggle('shut', !open && pin.matches(':hover')); };
+  button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+  pin.addEventListener('mouseleave', () => pin.classList.remove('shut'));
+  document.addEventListener('click', (e) => { if (!pin.contains(e.target)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+}
