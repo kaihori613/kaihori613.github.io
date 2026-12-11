@@ -1,0 +1,35 @@
+// Tokyo time in the header and footer, refreshed once a minute.
+const clocks = document.querySelectorAll('[data-clock]');
+const tokyo = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit' });
+const tick = () => {
+  clocks.forEach((c) => { c.textContent = tokyo.format(new Date()); });
+  setTimeout(tick, 60000 - (Date.now() % 60000));
+};
+tick();
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Respect the visitor's reduced-motion setting for autoplaying clips.
+if (reduced) document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+
+// "View project" label that follows the mouse over a project image.
+const badge = document.querySelector('.badge');
+if (badge && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let x = 0, y = 0, tx = 0, ty = 0, frame = 0;
+  const place = () => {
+    x += (tx - x) * (reduced ? 1 : 0.25);
+    y += (ty - y) * (reduced ? 1 : 0.25);
+    badge.style.transform = `translate(${x}px, ${y}px)`;
+    frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(place) : 0;
+  };
+  const move = (e) => {
+    tx = Math.min(e.clientX + 16, innerWidth - badge.offsetWidth - 8);
+    ty = e.clientY + 16;
+    if (!frame) frame = requestAnimationFrame(place);
+  };
+  document.querySelectorAll('.work .plate').forEach((p) => {
+    p.addEventListener('mouseenter', (e) => { move(e); x = tx; y = ty; badge.classList.add('on'); });
+    p.addEventListener('mousemove', move);
+    p.addEventListener('mouseleave', () => badge.classList.remove('on'));
+  });
+}
