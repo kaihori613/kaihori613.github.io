@@ -36,18 +36,26 @@ p, li { max-width: 66ch; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Header */
-.site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.25rem 2rem; align-items: start; padding: 1rem var(--pad); font-size: 0.875rem; font-weight: 700; letter-spacing: -0.025em; }
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.25rem 2rem; align-items: center; padding: 1rem var(--pad); font-size: 0.875rem; font-weight: 700; letter-spacing: -0.025em; }
 .site-header a { display: inline-block; padding: 0.25rem 0; text-decoration: none; }
-.site-header .name { font-size: 0.75rem; line-height: 1.25; text-transform: uppercase; justify-self: start; width: 5.25rem; }
-.site-header .name i { font-style: normal; }
-.site-header .name span { display: flex; justify-content: space-between; }
-.site-header .clock { padding: 0.25rem 0; }
-.site-header .clock [data-clock] { color: var(--grey); margin-right: 0.75rem; }
-.site-header nav { justify-self: end; }
-.site-header ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; }
-.site-header a, .site-footer a { transition: color 150ms ease-out; }
-.site-header a:hover { color: #4a6fb0; }
-.site-header [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.site-header .name { display: inline-flex; align-items: center; gap: 0.5rem; justify-self: start; font-size: 1rem; }
+.site-header .name svg { width: 1.75rem; height: 1.75rem; fill: currentColor; overflow: visible; }
+.site-header .name .path { fill: none; stroke: #a9bddd; stroke-width: 1.25; }
+.site-header .name .moon { stroke: var(--paper); stroke-width: 2; }
+.site-header .name g { transform-origin: 16px 16px; transition: transform 900ms ease-in-out; }
+.site-header .name:hover g { transform: rotate(360deg); }
+.site-header .clock { display: flex; align-items: center; padding: 0.375rem 0; }
+.site-header .clock [data-clock] { color: var(--grey); margin-right: 0.625rem; }
+/* Sun by day, crescent by night, in Tokyo */
+.site-header .clock::before { content: ""; width: 0.75rem; height: 0.75rem; margin-right: 0.75rem; border-radius: 50%; }
+.site-header .clock.day::before { width: 0.5rem; height: 0.5rem; background: var(--ink); outline: 2px dotted var(--ink); outline-offset: 2px; }
+.site-header .clock.night::before { box-shadow: inset -0.25rem -0.125rem 0 var(--ink); }
+.site-header nav { justify-self: end; margin-right: -0.75rem; }
+.site-header ul { display: flex; flex-wrap: wrap; gap: 0.25rem; list-style: none; }
+.site-header nav a { padding: 0.25rem 0.75rem; border-radius: 99px; }
+.site-header a, .site-footer a { transition: color 150ms ease-out, background-color 150ms ease-out; }
+.site-header nav a:hover { background: #e1e9f6; }
+.site-header nav [aria-current] { background: var(--ink); color: var(--paper); }
 html { scroll-padding-top: 5rem; }
 
 /* Home: opens on Earth, as received by the MOON ground station. The lower part of
@@ -220,7 +228,8 @@ pre { margin: 0.5rem 0 1rem; padding: 1.25rem; overflow: auto; background: var(-
 @media (max-width: 48rem) {
   .site-header { grid-template-columns: 1fr; }
   .site-header .clock { display: none; }
-  .site-header nav { justify-self: start; }
+  .site-header nav { justify-self: start; margin-left: -0.625rem; }
+  .site-header nav a { padding-inline: 0.625rem; }
   .site-header { padding-block: 0.625rem; }
   .work { padding-top: 2.5rem; }
   .hello dl > div { grid-template-columns: minmax(0, 1fr); }
