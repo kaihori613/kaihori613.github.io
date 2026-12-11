@@ -50,6 +50,18 @@ p, li { max-width: 66ch; }
 .site-header [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 html { scroll-padding-top: 5rem; }
 
+/* Home: who this is */
+.hello { display: grid; grid-template-columns: 11fr 9fr; gap: 2.5rem clamp(2rem, 8vw, 7.5rem); padding: 4rem var(--pad) clamp(2rem, 5vw, 4rem); align-items: start; }
+.hello h1 { font-size: clamp(3rem, 1rem + 7vw, 8rem); line-height: 0.88; letter-spacing: -0.045em; text-transform: uppercase; margin-left: -0.04em; }
+.hello .kind { margin: 1rem 0 1.75rem; }
+.hello .bio { font-size: 1.125rem; line-height: 1.45; }
+.hello .bio + p { margin-top: 1rem; }
+.hello .bio + p a { display: inline-block; padding: 0.25rem 0; }
+.hello dl { border-bottom: 1px solid #c9d4e6; }
+.hello dl > div { display: grid; grid-template-columns: 10.5rem 1fr; gap: 0.125rem 1rem; padding: 0.625rem 0; border-top: 1px solid #c9d4e6; }
+.hello dt { font: 0.8125rem/1.5 var(--mono); letter-spacing: -0.03em; text-transform: uppercase; color: var(--grey); padding-top: 0.125rem; }
+.hello dd a { display: inline-block; padding: 0.125rem 0; overflow-wrap: anywhere; }
+
 /* Home: one project at a time */
 .work { padding: 4rem var(--pad) 1rem; }
 .work > a { display: grid; grid-template-columns: minmax(7.5rem, 1fr) minmax(0, 56.5rem) minmax(7.5rem, 1fr); align-items: center; row-gap: 0.75rem; text-decoration: none; }
@@ -180,14 +192,15 @@ pre { margin: 0.5rem 0 1rem; padding: 1.25rem; overflow: auto; background: var(-
   .work h2, .work .kind, .work .plate { grid-column: 1 / -1; }
   .work .what, .work .when { grid-row: 4; align-self: start; }
   .work .when { grid-column: 2; }
-  .lead { grid-template-columns: minmax(0, 1fr); }
+  .lead, .hello { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 48rem) {
   .site-header { grid-template-columns: 1fr; }
   .site-header .clock { display: none; }
   .site-header nav { justify-self: start; }
   .site-header { padding-block: 0.625rem; }
-  .work { padding-top: 2.5rem; }
+  .work, .hello { padding-top: 2.5rem; }
+  .hello dl > div { grid-template-columns: minmax(0, 1fr); }
   .work h2, .work .kind { text-align: left; }
   .statement p.big { text-indent: 0; line-height: 1.1; }
   .site-footer .cells { grid-template-columns: minmax(0, 1fr); }
