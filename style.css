@@ -50,13 +50,16 @@ p, li { max-width: 66ch; }
 .site-header [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 html { scroll-padding-top: 5rem; }
 
-/* Home: opens on Earth, as received by the MOON ground station */
-.hero-img { position: relative; display: block; margin-top: 0.5rem; text-decoration: none; }
-.hero-img .label { position: absolute; left: var(--pad); top: 1rem; }
-.hero-img img { height: auto; max-height: 64vh; object-fit: cover; object-position: top; }
-.hero-text { display: grid; grid-template-columns: 11fr 9fr; align-items: end; gap: 0.75rem clamp(2rem, 8vw, 7.5rem); padding: 1.75rem var(--pad) 0; }
-.hero h1 { font-size: clamp(4rem, 11vw, 11rem); line-height: 0.8; letter-spacing: -0.05em; text-transform: uppercase; white-space: nowrap; margin-left: -0.07em; }
-.hero-title { max-width: none; font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; }
+/* Home: opens on Earth, as received by the MOON ground station. The lower part of
+   the picture is darkened in the file itself so the white name stays readable. */
+.hero { padding-top: 0.5rem; }
+.hero-img { position: relative; container-type: inline-size; width: min(100%, 160vh); margin: 0 auto; }
+.hero-img > a { display: block; background: radial-gradient(circle 49.5cqw at 50% 122.6%, #10264f 99.5%, transparent 100%); }
+.hero-img img { height: auto; }
+.hero h1 { position: absolute; inset: auto 0 2.2cqw; text-align: center; font-size: 18cqw; line-height: 0.8; letter-spacing: -0.05em; text-indent: -0.05em; text-transform: uppercase; white-space: nowrap; color: var(--paper); pointer-events: none; }
+.hero-text { display: grid; grid-template-columns: 11fr 9fr; align-items: end; gap: 1.25rem clamp(2rem, 8vw, 7.5rem); padding: 1.5rem var(--pad) 0; }
+.hero-title { max-width: none; font-size: clamp(1.5rem, 1rem + 2vw, 2.75rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; }
+.hero-credit a { display: inline-block; padding: 0.125rem 0; }
 
 /* Home: short introduction */
 .hello { display: grid; grid-template-columns: 11fr 9fr; gap: 2rem clamp(2rem, 8vw, 7.5rem); padding: 1.75rem var(--pad) 3rem; align-items: start; }
@@ -208,7 +211,6 @@ pre { margin: 0.5rem 0 1rem; padding: 1.25rem; overflow: auto; background: var(-
   .site-header nav { justify-self: start; }
   .site-header { padding-block: 0.625rem; }
   .work { padding-top: 2.5rem; }
-  .hero-img .label { display: none; }
   .hello dl > div { grid-template-columns: minmax(0, 1fr); }
   .work h3, .work .kind { text-align: left; }
   .statement p.big { text-indent: 0; line-height: 1.1; }
