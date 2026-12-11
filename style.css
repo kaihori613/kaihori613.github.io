@@ -52,17 +52,20 @@ html { scroll-padding-top: 5rem; }
 
 /* Home: one project at a time */
 .work { padding: 4rem var(--pad) 1rem; }
-.work > a { display: grid; grid-template-columns: minmax(7.5rem, 1fr) minmax(0, 56.5rem) minmax(7.5rem, 1fr); align-items: center; row-gap: 1.125rem; text-decoration: none; }
+.work > a { display: grid; grid-template-columns: minmax(7.5rem, 1fr) minmax(0, 56.5rem) minmax(7.5rem, 1fr); align-items: center; row-gap: 0.75rem; text-decoration: none; }
 .work h2 { grid-column: 2; text-align: center; font-size: var(--title); line-height: 0.88; letter-spacing: -0.03em; text-transform: uppercase; }
-.work .plate { grid-column: 2; grid-row: 2; background: var(--plate); aspect-ratio: 904 / 602; overflow: hidden; }
+.work .plate { grid-column: 2; grid-row: 3; background: var(--plate); aspect-ratio: 904 / 602; overflow: hidden; }
 .work .plate img { height: 100%; object-fit: cover; transition: transform 500ms ease-out; }
 .work .plate img.whole, .work .plate img.disc { object-fit: contain; }
 .work .plate img.disc { clip-path: circle(closest-side); scale: 0.82; }
 .work > a:hover .plate img, .work > a:focus-visible .plate img { transform: scale(1.05); }
-.work .what, .work .when { grid-row: 2; color: var(--ink); }
+.work .what, .work .when { grid-row: 3; color: var(--ink); }
 .work .what span, .work .when span { display: block; color: var(--grey); }
 .work .what { grid-column: 1; padding-right: 1rem; }
 .work .when { grid-column: 3; text-align: right; }
+.work .kind { grid-column: 2; max-width: none; text-align: center; }
+.kind { font-size: 1.125rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+h1.as-is, h2.as-is { text-transform: none !important; }  /* ispace is written in lowercase */
 .badge { position: fixed; left: 0; top: 0; z-index: 20; display: flex; gap: 2px; pointer-events: none; opacity: 0; transition: opacity 120ms ease-in-out; font: 0.8125rem/1 var(--mono); letter-spacing: -0.03em; text-transform: uppercase; }
 .badge.on { opacity: 1; }
 .badge span { background: var(--ink); color: var(--paper); border-radius: 2px; padding: 0.3rem 0.4rem; }
@@ -88,6 +91,7 @@ html { scroll-padding-top: 5rem; }
 /* Project pages open like a spec sheet: pictures left, details right */
 .lead { display: grid; grid-template-columns: 11fr 9fr; gap: 2rem clamp(2rem, 8vw, 7.5rem); padding: 4rem var(--pad) 0; align-items: start; }
 .lead h1, .page-head h1 { font-size: clamp(2.25rem, 1rem + 4.2vw, 5rem); line-height: 0.88; letter-spacing: -0.03em; text-transform: uppercase; margin-bottom: 1.125rem; }
+.lead .kind { margin: -0.375rem 0 1.125rem; }
 .lead .fig { background: var(--plate); aspect-ratio: 1; }
 .lead .fig img { height: 100%; object-fit: cover; }
 .lead .fig img.disc { object-fit: contain; clip-path: circle(closest-side); scale: 0.82; }
@@ -173,8 +177,8 @@ pre { margin: 0.5rem 0 1rem; padding: 1.25rem; overflow: auto; background: var(-
 
 @media (max-width: 64rem) {
   .work > a { grid-template-columns: 1fr 1fr; }
-  .work h2, .work .plate { grid-column: 1 / -1; }
-  .work .what, .work .when { grid-row: 3; align-self: start; }
+  .work h2, .work .kind, .work .plate { grid-column: 1 / -1; }
+  .work .what, .work .when { grid-row: 4; align-self: start; }
   .work .when { grid-column: 2; }
   .lead { grid-template-columns: minmax(0, 1fr); }
 }
@@ -184,7 +188,7 @@ pre { margin: 0.5rem 0 1rem; padding: 1.25rem; overflow: auto; background: var(-
   .site-header nav { justify-self: start; }
   .site-header { padding-block: 0.625rem; }
   .work { padding-top: 2.5rem; }
-  .work h2 { text-align: left; }
+  .work h2, .work .kind { text-align: left; }
   .statement p.big { text-indent: 0; line-height: 1.1; }
   .site-footer .cells { grid-template-columns: minmax(0, 1fr); }
   .site-footer .cells > div, .site-footer .cells > div + div { padding: 0.75rem 0; border-left: 0; }
