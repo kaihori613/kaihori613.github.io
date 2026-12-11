@@ -12,1110 +12,244 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kai Hori — Aerospace & Mechanical Engineering</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* Swiss grid, Helvetica, black on white.
+     Text pairs: #000 on #fff 21:1, #4d4d4d on #fff 8.4:1, #4d4d4d on #f2f2f2 7.5:1, #000 on orange 7.4:1.
+     Orange is never used as a text color. */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg: #080b10;
-    --bg2: #0d1117;
-    --bg3: #111820;
-    --border: rgba(255,255,255,0.07);
-    --amber: #f0a030;
-    --amber-dim: rgba(240,160,48,0.12);
-    --amber-glow: rgba(240,160,48,0.04);
-    --text: #e8e4d8;
-    --text-muted: #7a7870;
-    --text-dim: #4a4840;
-    --mono: 'Space Mono', monospace;
-    --display: 'Syne', sans-serif;
+    --paper: #fff;
+    --panel: #f2f2f2;
+    --ink: #000;
+    --ink-2: #4d4d4d;
+    --rule: #c4c4c4;      /* decorative hairlines only */
+    --orange: #ff5a00;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, Menlo, Consolas, monospace;  /* source code only */
+
+    --t-small: 0.875rem;
+    --t-body: 1rem;
+    --t-lead: 1.25rem;
+    --t-h4: 1.25rem;
+    --t-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+    --t-h2: clamp(2.25rem, 1rem + 5vw, 5rem);
+
+    --gutter: clamp(1.25rem, 4vw, 4rem);
+    --gap: clamp(1.5rem, 2.5vw, 2.5rem);
+    --nav-h: 4rem;
   }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 1rem); -webkit-text-size-adjust: 100%; }
 
   body {
-    font-family: var(--display);
-    background: var(--bg);
-    color: var(--text);
+    font-family: var(--sans);
+    font-size: var(--t-body);
     line-height: 1.6;
-    overflow-x: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* Grid background */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(240,160,48,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(240,160,48,0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-    pointer-events: none;
-    z-index: 0;
+  a { color: inherit; text-underline-offset: 0.2em; }
+  img, video { max-width: 100%; }
+  p, li { max-width: 68ch; }
+  h1, h2, h3, h4, h5 { font-weight: 700; text-wrap: balance; }
+
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--paper); }
+
+  .skip-link {
+    position: absolute; left: var(--gutter); top: -6rem; z-index: 200;
+    padding: 0.75rem 1.25rem; background: var(--ink); color: var(--paper); font-weight: 700;
   }
+  .skip-link:focus { top: 0.5rem; }
 
   /* NAV */
   nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.2rem 3rem;
-    border-bottom: 1px solid var(--border);
-    background: rgba(8,11,16,0.85);
-    backdrop-filter: blur(12px);
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+    gap: 0 2rem;
+    min-height: var(--nav-h);
+    padding: 0.5rem var(--gutter);
+    background: var(--paper);
+    border-bottom: 2px solid var(--ink);
   }
-
-  .nav-logo {
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--amber);
-    letter-spacing: 0.1em;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 2.2rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-muted);
-    text-decoration: none;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--amber); }
+  .nav-logo { font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; text-decoration: none; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 0 1.75rem; list-style: none; }
+  .nav-links a { display: inline-block; padding: 0.625rem 0; font-weight: 500; text-decoration: none; }
+  .nav-links a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--orange); }
 
   /* SECTIONS */
-  section {
-    position: relative;
-    z-index: 1;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 6rem 3rem;
-  }
+  section { max-width: 90rem; margin: 0 auto; padding: clamp(4rem, 8vw, 7rem) var(--gutter) 0; }
+
+  section:not(#hero) { scroll-margin-top: calc(-1 * clamp(2rem, 6vw, 5rem)); }
+
+  .section-header { border-top: 2px solid var(--ink); padding-top: 1rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+
+  h2 { font-size: var(--t-h2); line-height: 1; letter-spacing: -0.04em; text-transform: uppercase; }
+  /* Off-White style quotation marks; the empty alt text keeps screen readers from announcing them */
+  h1::before, h2::before { content: '\201C'; content: '\201C' / ''; }
+  h1::after, h2::after { content: '\201D'; content: '\201D' / ''; }
 
   /* HERO */
-  #hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-top: 8rem;
-    max-width: 1100px;
-  }
+  #hero { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+  h1 { font-size: clamp(2.5rem, 17.5vw, 16.25rem); line-height: 0.9; letter-spacing: -0.055em; text-transform: uppercase; white-space: nowrap; margin-left: -0.03em; }
+  .hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: var(--gap); align-items: end; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+  .hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 70%; }
+  .hero-label { font-weight: 700; margin-bottom: 1rem; }
+  .hero-tagline { font-size: var(--t-lead); line-height: 1.45; max-width: 36ch; margin-bottom: 2rem; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-  .hero-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--amber);
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
+  .btn-primary, .btn-ghost { padding: 0.875rem 1.75rem; border: 2px solid var(--ink); font-weight: 700; text-decoration: none; }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-ghost { background: var(--paper); color: var(--ink); }
+  .btn-primary:hover, .btn-ghost:hover { background: var(--orange); border-color: var(--ink); color: var(--ink); }
 
-  .hero-label::before {
-    content: '';
-    display: block;
-    width: 32px;
-    height: 1px;
-    background: var(--amber);
-  }
-
-  h1 {
-    font-size: clamp(3.5rem, 8vw, 7rem);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    margin-bottom: 1.5rem;
-    color: var(--text);
-  }
-
-  .hero-tagline {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    max-width: 520px;
-    line-height: 1.7;
-    margin-bottom: 3rem;
-    font-weight: 400;
-  }
-
-  .hero-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 3rem;
-  }
-
-  .hero-text { flex: 1; min-width: 0; }
-
-  .hero-title-photo {
-    position: relative;
-    display: block;
-    min-height: 360px;
-    padding: 3rem 2.5rem;
-    margin-bottom: 1.5rem;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background-size: cover;
-    background-position: center 35%;
-    background-repeat: no-repeat;
-  }
-
-  .hero-title-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(120deg, rgba(8,11,16,0.88) 0%, rgba(8,11,16,0.6) 55%, rgba(8,11,16,0.4) 100%);
-    z-index: 1;
-  }
-
-  .hero-title-text {
-    position: relative;
-    z-index: 2;
-    margin-bottom: 0;
-    text-shadow: 0 2px 18px rgba(0,0,0,0.6);
-  }
-
-  .hero-ctas {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    padding: 0.75rem 2rem;
-    background: var(--amber);
-    color: #080b10;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-weight: 700;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-    transition: opacity 0.2s;
-  }
-
-  .btn-primary:hover { opacity: 0.85; }
-
-  .btn-ghost {
-    padding: 0.75rem 2rem;
-    background: transparent;
-    color: var(--text-muted);
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: 1px solid var(--border);
-    transition: border-color 0.2s, color 0.2s;
-  }
-
-  .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
-
-  .hero-stats {
-    display: flex;
-    gap: 3rem;
-    margin-top: 5rem;
-    padding-top: 3rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .stat-num {
-    font-family: var(--mono);
-    font-size: 2rem;
-    color: var(--amber);
-    font-weight: 700;
-    line-height: 1;
-  }
-
-  .stat-label {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 0.4rem;
-  }
-
-  /* SECTION HEADER */
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 3.5rem;
-  }
-
-  .section-index {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--amber);
-    letter-spacing: 0.2em;
-  }
-
-  h2 {
-    font-size: 2.2rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--text);
-  }
-
-  .section-line {
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 1rem 3.5rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 2px solid var(--ink); }
+  .hero-stats > div { display: flex; align-items: baseline; gap: 0.5rem; }
+  .stat-num { font-weight: 700; font-size: 1.5rem; letter-spacing: -0.02em; }
 
   /* ABOUT */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-  }
-
-  .about-bio {
-    font-size: 1.05rem;
-    color: var(--text-muted);
-    line-height: 1.85;
-  }
-
-  .about-bio p + p { margin-top: 1.2rem; }
-
-  .about-bio strong { color: var(--text); font-weight: 600; }
-
-  .about-details {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-  }
-
-  .detail-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--border);
-    background: var(--bg2);
-  }
-
-  .detail-label {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--text-dim);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-  }
-
-  .detail-value {
-    font-size: 14px;
-    color: var(--text);
-  }
+  .about-grid, .contact-inner { display: grid; grid-template-columns: 7fr 5fr; gap: var(--gap) clamp(2rem, 6vw, 6rem); align-items: start; }
+  .about-bio { font-size: 1.125rem; }
+  .about-bio p + p { margin-top: 1.25rem; }
+  .detail-item { display: grid; grid-template-columns: 9rem 1fr; gap: 0.25rem 1rem; padding: 0.875rem 0; border-top: 1px solid var(--rule); }
+  .detail-item:first-child { border-top: 2px solid var(--ink); }
+  .detail-label { font-weight: 700; }
 
   /* PROJECTS */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5px;
-    background: var(--border);
-  }
-
-  .project-card {
-    background: var(--bg2);
-    padding: 2rem;
-    display: block;
-    position: relative;
-    overflow: hidden;
-    min-width: 0;
-  }
-
-  .project-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: var(--amber);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s;
-  }
-
-  .project-card:hover::before { transform: scaleX(1); }
-
-  .project-tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--amber);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
-
-  .project-title {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 0.75rem;
-    letter-spacing: -0.01em;
-  }
-
-  .project-desc {
-    font-size: 13px;
-    color: var(--text-muted);
-    line-height: 1.7;
-    margin-bottom: 1.25rem;
-  }
-
-  .project-tools {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .tool-badge {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--text-dim);
-    border: 1px solid var(--border);
-    padding: 0.2rem 0.6rem;
-    letter-spacing: 0.1em;
-  }
-
-  /* Document links inside project cards */
-  .project-docs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
-  }
-
-  .doc-link {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--amber);
-    border: 1px solid rgba(240,160,48,0.4);
-    padding: 0.45rem 0.8rem;
-    text-decoration: none;
-    transition: background 0.2s, color 0.2s;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-  }
-
-  .doc-link::after { content: '↗'; font-size: 11px; }
-  .doc-link:hover { background: var(--amber); color: #080b10; }
-
-  /* Featured full-width project (MOON ground station) */
-  .project-card.span-2 { grid-column: 1 / -1; }
-
-  /* Divider between the MOON ground-station feature and the rest of the projects grid */
-  .project-divider {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.25rem 0 0.5rem;
-  }
-
-  .project-divider-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--amber);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .project-divider-line {
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-
-  .ispace-points {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    margin: 1rem 0 1.25rem;
-    font-size: 13px;
-    line-height: 1.7;
-    color: var(--text-muted);
-  }
-
-  .ispace-points li { padding-left: 1.4rem; position: relative; }
-
-  .ispace-points li::before {
-    content: '—';
-    position: absolute;
-    left: 0;
-    color: var(--amber);
-    font-family: var(--mono);
-  }
-
-  .ispace-points strong { color: var(--text); font-weight: 600; }
-
-  /* ispace featured card: three portrait photos of the office display models */
-  .ispace-gallery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin-top: 1.5rem;
-  }
-
-  .ispace-gallery figure {
-    margin: 0;
-    background: var(--bg2);
-    display: flex;
-    flex-direction: column;
-  }
-
-  .ispace-gallery a { display: block; background: var(--bg3); }
-
-  .ispace-gallery img {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    display: block;
-    transition: opacity 0.2s;
-  }
-
-  .ispace-gallery a:hover img { opacity: 0.84; }
-
-  .ispace-gallery figcaption {
-    padding: 0.8rem 1rem 1rem;
-    font-size: 12px;
-    line-height: 1.6;
-    color: var(--text-muted);
-  }
-
-  .ispace-gallery figcaption strong {
-    display: block;
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 400;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--amber);
-    margin-bottom: 0.3rem;
-  }
-
-  @media (max-width: 768px) {
-    .ispace-gallery { grid-template-columns: 1fr; }
-    .ispace-gallery img { aspect-ratio: 4 / 3; }
-  }
-
-
-  /* Embedded PDF previews: fill the card width while the project grid stays two columns */
-  .pdf-preview-compact,
-  .poster-preview {
-    width: 100%;
-    max-width: 100%;
-    margin-top: 1.5rem;
-    border: 1px solid var(--border);
-    background: var(--bg3);
-    overflow: hidden;
-  }
-
-  .pdf-frame,
-  .poster-preview object,
-  .poster-preview iframe {
-    width: 100% !important;
-    max-width: 100% !important;
-    border: 0;
-    display: block;
-    background: var(--bg3);
-  }
-
-  .pdf-frame {
-    aspect-ratio: 16 / 9;
-    height: auto;
-  }
-
-  .report-preview .pdf-frame {
-    aspect-ratio: 612 / 792;
-    height: auto !important;
-  }
-
-  .poster-preview object,
-  .poster-preview iframe {
-    aspect-ratio: 4 / 3;
-    height: auto !important;
-  }
-
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin-top: 1.75rem;
-  }
-
-  .gallery a {
-    display: block;
-    text-decoration: none;
-    background: var(--bg3);
-  }
-
-  .gallery figure { margin: 0; }
-
-  .gallery img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    display: block;
-    background: var(--bg3);
-    transition: opacity 0.2s;
-  }
-
-  .gallery a:hover img { opacity: 0.82; }
-
-  .gallery figcaption {
-    font-family: var(--mono);
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    padding: 0.55rem 0.65rem;
-    background: var(--bg2);
-    line-height: 1.4;
-  }
-
-  /* QFH story cards */
-  .qfh-story-intro {
-    margin-top: 1.75rem;
-    padding: 1.5rem;
-    border: 1px solid var(--border);
-    background:
-      linear-gradient(135deg, rgba(240,160,48,0.08), transparent 45%),
-      var(--bg3);
-  }
-
-  .qfh-story-kicker {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    color: var(--amber);
-    text-transform: uppercase;
-    margin-bottom: 0.65rem;
-  }
-
-  .qfh-story-intro p {
-    color: var(--text-muted);
-    font-size: 13px;
-    line-height: 1.75;
-    max-width: 880px;
-  }
-
-  .story-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin-top: 1.75rem;
-  }
-
-  .story-card {
-    background: var(--bg2);
-    display: grid;
-    grid-template-rows: auto 1fr;
-    min-height: 100%;
-  }
-
-  .story-card a {
-    display: block;
-    text-decoration: none;
-    background: var(--bg3);
-  }
-
-  .story-card img {
-    width: 100%;
-    height: 260px;
-    object-fit: cover;
-    display: block;
-    background: var(--bg3);
-    transition: opacity 0.2s;
-  }
-
-  .story-card a:hover img { opacity: 0.84; }
-
-  .story-card video {
-    width: 100%;
-    height: 260px;
-    object-fit: cover;
-    display: block;
-    background: #000;
-  }
-
-  .story-copy {
-    padding: 1.25rem 1.35rem 1.4rem;
-  }
-
-  .story-step {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    color: var(--amber);
-    text-transform: uppercase;
-    margin-bottom: 0.55rem;
-  }
-
-  .story-copy h4 {
-    color: var(--text);
-    font-size: 1rem;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-    margin-bottom: 0.6rem;
-  }
-
-  .story-copy p {
-    color: var(--text-muted);
-    font-size: 12.5px;
-    line-height: 1.7;
-  }
-
-  .story-outcome {
-    display: inline-block;
-    margin-top: 0.85rem;
-    font-family: var(--mono);
-    font-size: 9.5px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text);
-    border: 1px solid rgba(240,160,48,0.35);
-    padding: 0.25rem 0.55rem;
-    background: rgba(240,160,48,0.06);
-  }
-
-  .story-card.wide { grid-column: 1 / -1; }
-
-  .story-card.wide {
-    grid-template-columns: 1.1fr 0.9fr;
-    grid-template-rows: auto;
-  }
-
-  .story-card.wide img { height: 100%; min-height: 300px; }
-
-  /* Text-only story cards (Phase 4) */
-  .story-card.text-only {
-    grid-template-rows: 1fr;
-    border-top: 2px solid rgba(240,160,48,0.35);
-  }
-
-  /* Phase 4 geometry spec strip */
-  .spec-strip {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.5px;
-    margin-top: 1.5px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-top: none;
-  }
-
-  .spec-cell {
-    background: var(--bg3);
-    padding: 0.9rem 1rem;
-  }
-
-  .spec-value {
-    font-family: var(--mono);
-    font-size: 1.15rem;
-    color: var(--amber);
-    font-weight: 700;
-    line-height: 1.1;
-  }
-
-  .spec-label {
-    font-family: var(--mono);
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-top: 0.35rem;
-    line-height: 1.45;
-  }
-
-  /* GEO parabolic dish — CAD image */
-  .cad-viewer-wrap {
-    margin-top: 1.5px;
-    border: 1px solid var(--border);
-    background: var(--bg3);
-  }
-
-  .cad-viewer-wrap a {
-    display: block;
-    text-decoration: none;
-    background: var(--bg3);
-  }
-
-  .cad-viewer-wrap img {
-    width: 100%;
-    height: auto;
-    display: block;
-    background: var(--bg3);
-    transition: opacity 0.2s;
-  }
-
-  .cad-viewer-wrap a:hover img { opacity: 0.88; }
-
-  .cad-viewer-caption {
-    font-family: var(--mono);
-    font-size: 9.5px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    padding: 0.7rem 0.9rem;
-    border-top: 1px solid var(--border);
-  }
-
-
-  /* L-band dish photo gallery */
-  .lband-photo-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5px;
-    margin-top: 1.5rem;
-    border: 1px solid var(--border);
-    background: var(--border);
-  }
-
-  .lband-photo-grid figure {
-    margin: 0;
-    min-width: 0;
-    background: var(--bg3);
-  }
-
-  .lband-photo-grid a {
-    display: block;
-    text-decoration: none;
-    background: var(--bg3);
-  }
-
-  .lband-photo-grid img {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    display: block;
-    background: var(--bg3);
-    transition: opacity 0.2s;
-  }
-
-  .lband-photo-grid a:hover img { opacity: 0.86; }
-
-  .lband-photo-grid figcaption {
-    font-family: var(--mono);
-    font-size: 9.5px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    line-height: 1.55;
-    padding: 0.75rem 0.9rem;
-    border-top: 1px solid var(--border);
-    background: var(--bg2);
-  }
-
-  /* TECHNICAL REPORTS LIST */
-  .docs-list {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--border);
-  }
-
-  .docs-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.15rem 1.5rem;
-    text-decoration: none;
-    border-bottom: 1px solid var(--border);
-    transition: background 0.2s;
-  }
-
-  .docs-row:last-child { border-bottom: none; }
-  .docs-row:hover { background: var(--amber-dim); }
-
-  .docs-row-main {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-
-  .docs-code {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--amber);
-  }
-
-  .docs-title {
-    font-size: 14px;
-    color: var(--text);
-    line-height: 1.45;
-  }
-
-  .docs-pdf {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: var(--text-muted);
-    white-space: nowrap;
-    transition: color 0.2s;
-  }
-
-  .docs-row:hover .docs-pdf { color: var(--amber); }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 5vw, 4.5rem) var(--gap); }
+  .project-card { min-width: 0; border-top: 2px solid var(--ink); padding-top: 1rem; }
+  .project-card.span-2, .project-divider { grid-column: 1 / -1; }
+
+  .project-divider { background: var(--ink); color: var(--paper); padding: 0.625rem 1rem; margin-bottom: calc(-1 * clamp(1rem, 2vw, 2rem)); }
+  .project-divider-label { font-size: var(--t-h4); line-height: 1.3; }
+
+  .project-divider + .span-2 { border-top: 0; padding-top: 0; }
+  .span-2 > .project-title { max-width: 40ch; }
+  .span-2 > .project-desc { font-size: 1.125rem; }
+
+  .project-tag { color: var(--ink-2); font-size: var(--t-small); margin-bottom: 0.5rem; }
+  .project-title { font-size: var(--t-h3); line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 1rem; max-width: 30ch; }
+  .project-desc { margin-bottom: 1.25rem; }
+
+  .project-tools, .skill-tags, .project-docs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .project-docs { margin-top: 1.25rem; }
+  .tool-badge { font-size: var(--t-small); line-height: 1.4; background: var(--panel); padding: 0.25rem 0.625rem; }
+
+  .doc-link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1rem; border: 2px solid var(--ink); font-size: var(--t-small); font-weight: 700; line-height: 1.3; text-decoration: none; }
+  .doc-link[target="_blank"]::after { content: '\2197'; content: '\2197' / 'opens in a new tab'; }
+  .doc-link:hover { background: var(--orange); }
+
+  .ispace-points { margin: 1rem 0 1.5rem; padding-left: 1.2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem calc(var(--gap) + 1.2rem); }
+
+  .ispace-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 2rem; }
+  .ispace-gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+  .ispace-gallery figcaption { padding-top: 0.75rem; font-size: var(--t-small); line-height: 1.5; }
+  .ispace-gallery figcaption strong { display: block; }
+
+  /* Embedded PDFs, CAD and video */
+  .pdf-preview-compact, .cad-viewer-wrap { margin-top: 1.5rem; }
+  .pdf-frame, .cad-viewer-wrap object, .cad-viewer-wrap iframe { width: 100%; border: 1px solid var(--rule); display: block; background: var(--panel); }
+  .pdf-frame { aspect-ratio: 16 / 9; }
+  .report-preview .pdf-frame { aspect-ratio: 612 / 792; }
+  .poster-preview object, .poster-preview iframe { aspect-ratio: 4 / 3; height: auto; }
+  .cad-viewer-wrap a { display: block; }
+  .cad-viewer-wrap img, .cad-viewer-wrap video { width: 100%; height: auto; display: block; background: var(--panel); }
+  .span-2 > .cad-viewer-wrap:has(video) { max-width: 60rem; }
+  .cad-viewer-caption { padding-top: 0.625rem; font-size: var(--t-small); line-height: 1.5; color: var(--ink-2); }
+
+  .cad-viewer-wrap details { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .cad-viewer-wrap summary { cursor: pointer; padding: 0.875rem 0; font-weight: 700; }
+  .cad-viewer-wrap pre { margin-bottom: 1rem; padding: 1.25rem; overflow: auto; background: var(--panel); font: 0.875rem/1.6 var(--mono); tab-size: 4; }
+
+  /* Story cards */
+  .qfh-story-intro { margin-top: 2.5rem; padding: clamp(1.25rem, 2.5vw, 2rem); background: var(--panel); }
+  .qfh-story-kicker { font-size: var(--t-h4); font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; margin-bottom: 0.625rem; }
+
+  .span-2 > .qfh-story-intro { display: grid; grid-template-columns: 5fr 7fr; gap: 0.625rem var(--gap); }
+
+  .story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 4vw, 3.5rem) var(--gap); margin-top: var(--gap); }
+  .story-card > a { display: block; }
+  .story-card img, .story-card video { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: var(--panel); }
+  .story-card video { object-fit: contain; }
+  .story-copy { padding-top: 1rem; }
+  .story-step { font-size: var(--t-small); color: var(--ink-2); margin-bottom: 0.375rem; }
+  .story-copy h5 { font-size: var(--t-h4); line-height: 1.25; letter-spacing: -0.015em; margin-bottom: 0.625rem; }
+  .story-outcome { display: block; margin-top: 0.875rem; padding-left: 0.875rem; border-left: 4px solid var(--orange); font-weight: 700; line-height: 1.45; max-width: 60ch; }
+
+  .spec-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: var(--gap); }
+  .spec-cell { border-top: 2px solid var(--ink); padding-top: 0.625rem; }
+  .spec-value { font-size: var(--t-h3); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
+  .spec-label { font-size: var(--t-small); line-height: 1.4; color: var(--ink-2); margin-top: 0.25rem; }
+
+  .fine-print { margin-top: 1rem; color: var(--ink-2); font-size: var(--t-small); }
+  .next-up { margin-top: var(--gap); }
+
+  /* REPORTS AND CONTACT LISTS */
+  .docs-row, .contact-link { display: flex; justify-content: space-between; align-items: baseline; gap: 0.25rem 1.5rem; padding: 1rem 0; border-top: 1px solid var(--rule); text-decoration: none; }
+  .docs-row:first-child, .contact-link:first-child { border-top: 2px solid var(--ink); }
+  .docs-row:last-child, .contact-link:last-child { border-bottom: 2px solid var(--ink); }
+  .docs-row-main { display: grid; grid-template-columns: 17rem 1fr; gap: 0.25rem var(--gap); flex: 1; align-items: baseline; }
+  .docs-code { color: var(--ink-2); font-size: var(--t-small); }
+  .docs-title, .contact-link-label { font-weight: 700; }
+  .docs-row:hover .docs-title, .contact-link:hover .contact-link-value { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--orange); }
+  .docs-pdf { white-space: nowrap; font-size: var(--t-small); }
+  .contact-text { font-size: var(--t-lead); line-height: 1.5; max-width: 45ch; }
+  .contact-link-value { overflow-wrap: anywhere; text-align: right; }
 
   /* EXPERIENCE */
-  .experience-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .exp-item {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 0;
-    border-top: 1px solid var(--border);
-    padding: 2rem 0;
-  }
-
-  .exp-item:last-child { border-bottom: 1px solid var(--border); }
-
-  .exp-meta {
-    padding-right: 2rem;
-  }
-
-  .exp-period {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-dim);
-    letter-spacing: 0.1em;
-    line-height: 1.4;
-  }
-
-  .exp-type {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--amber);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin-top: 0.5rem;
-  }
-
-  .exp-content {}
-
-  .exp-role {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 0.25rem;
-  }
-
-  .exp-org {
-    font-size: 13px;
-    color: var(--text-muted);
-    margin-bottom: 0.75rem;
-  }
-
-  .exp-desc {
-    font-size: 13px;
-    color: var(--text-muted);
-    line-height: 1.75;
-  }
-
-  .exp-desc ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .exp-desc li::before {
-    content: '—';
-    color: var(--amber);
-    margin-right: 0.6rem;
-    font-family: var(--mono);
-  }
+  .exp-item { display: grid; grid-template-columns: 3fr 9fr; gap: 0.5rem var(--gap); padding: 1.5rem 0 2rem; border-top: 1px solid var(--rule); }
+  .exp-item:first-child { border-top: 2px solid var(--ink); }
+  .exp-period { font-weight: 700; }
+  .exp-type, .exp-org { color: var(--ink-2); }
+  .exp-role { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; }
+  .exp-org { margin: 0.25rem 0 0.875rem; }
+  .exp-desc ul { padding-left: 1.2rem; display: grid; gap: 0.5rem; }
 
   /* SKILLS */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5px;
-    background: var(--border);
+  .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .skill-group { border-top: 2px solid var(--ink); padding-top: 0.75rem; }
+  .skill-group-label { font-size: var(--t-h4); line-height: 1.3; margin-bottom: 0.75rem; }
+  .skill-tags { display: block; columns: 2; }
+  .skill-tag { display: block; break-inside: avoid; padding: 0.125rem 0; }
+
+  /* FOOTER: Off-White diagonal stripes */
+  footer { margin-top: clamp(4rem, 8vw, 7rem); }
+  .stripes { height: clamp(3rem, 6vw, 5rem); background: repeating-linear-gradient(-45deg, var(--ink) 0 1.5rem, var(--paper) 1.5rem 3rem); }
+  .footer-text { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding: 1.5rem var(--gutter); }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  @media (max-width: 60rem) {
+    .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .docs-row-main, .hero-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: minmax(0, 1fr); }
   }
 
-  .skill-group {
-    background: var(--bg2);
-    padding: 1.75rem;
+  @media (max-width: 48rem) {
+    :root { --nav-h: 6.5rem; }
+    .nav-links { gap: 0 0.625rem; }
+    .nav-links a { padding: 0.375rem 0; font-size: 0.875rem; }
+    .hero-grid, .about-grid, .contact-inner, .story-grid, .ispace-points, .span-2 > .qfh-story-intro, .ispace-gallery, .exp-item { grid-template-columns: minmax(0, 1fr); }
+    .ispace-gallery img { aspect-ratio: 4 / 3; }
+    .spec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .detail-item { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: minmax(0, 1fr); }
+    .exp-period br { display: none; }
+    .contact-link { flex-direction: column; }
+    .contact-link-value { text-align: left; }
   }
-
-  .skill-group-label {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--amber);
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    margin-bottom: 1.25rem;
-  }
-
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .skill-tag {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-muted);
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    padding: 0.3rem 0.75rem;
-    transition: color 0.2s, border-color 0.2s;
-  }
-
-  .skill-tag:hover {
-    color: var(--amber);
-    border-color: rgba(240,160,48,0.4);
-  }
-
-  /* CONTACT */
-  .contact-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-  }
-
-  .contact-text {
-    font-size: 1.05rem;
-    color: var(--text-muted);
-    line-height: 1.8;
-  }
-
-  .contact-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border: 1px solid var(--border);
-  }
-
-  .contact-link {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.25rem 1.5rem;
-    text-decoration: none;
-    border-bottom: 1px solid var(--border);
-    transition: background 0.2s;
-  }
-
-  .contact-link:last-child { border-bottom: none; }
-  .contact-link:hover { background: var(--amber-dim); }
-
-  .contact-link-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-dim);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-  }
-
-  .contact-link-value {
-    font-size: 13px;
-    color: var(--text);
-  }
-
-  /* FOOTER */
-  footer {
-    position: relative;
-    z-index: 1;
-    border-top: 1px solid var(--border);
-    padding: 2rem 3rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 100%;
-  }
-
-  footer p {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-dim);
-    letter-spacing: 0.1em;
-  }
-
-  /* ANIMATIONS */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .fade-up {
-    opacity: 0;
-    animation: fadeUp 0.7s ease forwards;
-  }
-
-  .delay-1 { animation-delay: 0.1s; }
-  .delay-2 { animation-delay: 0.2s; }
-  .delay-3 { animation-delay: 0.35s; }
-  .delay-4 { animation-delay: 0.5s; }
-  .delay-5 { animation-delay: 0.65s; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .fade-up { animation: none; opacity: 1; }
-    html { scroll-behavior: auto; }
-  }
-
-  /* RESPONSIVE */
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
-    section { padding: 4rem 1.5rem; }
-    h1 { font-size: 3rem; }
-    .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
-    .hero-title-photo { min-height: 220px; padding: 2rem 1.5rem; background-position: center 25%; }
-    .projects-grid { grid-template-columns: 1fr; }
-    .gallery { grid-template-columns: 1fr 1fr; }
-    .gallery img { height: 170px; }
-    .story-grid { grid-template-columns: 1fr; }
-    .story-card.wide { grid-column: auto; grid-template-columns: 1fr; }
-    .story-card img, .story-card.wide img, .story-card video { height: 210px; min-height: 0; }
-    .spec-strip { grid-template-columns: 1fr 1fr; }
-    .lband-photo-grid { grid-template-columns: 1fr; }
-    .skills-grid { grid-template-columns: 1fr 1fr; }
-    .exp-item { grid-template-columns: 1fr; }
-    .exp-meta { padding-bottom: 0.75rem; }
-    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
-    .docs-row { flex-wrap: wrap; }
-    footer { flex-direction: column; gap: 1rem; text-align: center; }
-  }
+  /* Short windows and 400% zoom: let the nav scroll away */
+  @media (max-height: 30rem), (max-width: 30rem) { nav { position: static; } html { scroll-padding-top: 1rem; } }
 </style>
 </head>
 <body>
 
-<nav>
-  <span class="nav-logo">KAI HORI</span>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav aria-label="Main">
+  <a class="nav-logo" href="#main">Kai Hori</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -1126,27 +260,27 @@
   </ul>
 </nav>
 
+<main id="main" tabindex="-1">
+
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-top">
+  <h1>Kai Hori</h1>
+  <div class="hero-grid">
+    <img class="hero-photo" src="assets/100_3478.jpeg" width="2592" height="1944" alt="Four students standing beside the ODIN spacecraft inspection poster at the UC Davis Engineering Design Showcase">
     <div class="hero-text">
-      <div class="hero-label fade-up">Aerospace & Mechanical Engineering · UC Davis</div>
-      <div class="hero-title-photo fade-up delay-1" style="background-image: url('assets/100_3478.jpeg');">
-        <div class="hero-title-overlay"></div>
-        <h1 class="hero-title-text">Kai<br>Hori.</h1>
-      </div>
-      <p class="hero-tagline fade-up delay-2">
+      <p class="hero-label">Aerospace &amp; Mechanical Engineering, UC Davis</p>
+      <p class="hero-tagline">
         Building systems that operate where failure isn't an option —
         from spacecraft mission design, lunar lander operations, and X-band link budgets
         to RF ground-station hardware, structural analysis, and numerical simulation.
       </p>
-      <div class="hero-ctas fade-up delay-3">
-        <a href="#projects" class="btn-primary">View Work</a>
-        <a href="#contact" class="btn-ghost">Get in Touch</a>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-primary">View work</a>
+        <a href="#contact" class="btn-ghost">Get in touch</a>
       </div>
     </div>
   </div>
-  <div class="hero-stats fade-up delay-4">
+  <div class="hero-stats">
     <div>
       <div class="stat-num">13</div>
       <div class="stat-label">Projects & Reports</div>
@@ -1165,9 +299,7 @@
 <!-- ABOUT -->
 <section id="about">
   <div class="section-header">
-    <span class="section-index">01</span>
     <h2>About</h2>
-    <div class="section-line"></div>
   </div>
   <div class="about-grid">
     <div class="about-bio">
@@ -1229,21 +361,18 @@
 <!-- PROJECTS -->
 <section id="projects">
   <div class="section-header">
-    <span class="section-index">02</span>
     <h2>Projects</h2>
-    <div class="section-line"></div>
   </div>
   <div class="projects-grid">
 
     <div class="project-divider">
-      <span class="project-divider-label">Industry</span>
-      <div class="project-divider-line"></div>
+      <h3 class="project-divider-label">Industry</h3>
     </div>
 
     <!-- ISPACE INTERNSHIP — FEATURED FULL-WIDTH CARD -->
     <div class="project-card span-2">
       <div class="project-tag">Internship · Mission Operations · Lunar Landers</div>
-      <div class="project-title">ispace, inc. — Mission Test &amp; Operations Intern</div>
+      <h4 class="project-title">ispace, inc. — Mission Test &amp; Operations Intern</h4>
       <p class="project-desc">
         Since October 2026 I've been a Mission Test &amp; Operations Intern at ispace in Tokyo, a lunar
         exploration company building commercial landers and rovers. I work on the operations software
@@ -1300,14 +429,13 @@
     </div>
 
     <div class="project-divider">
-      <span class="project-divider-label">Capstone &amp; Research</span>
-      <div class="project-divider-line"></div>
+      <h3 class="project-divider-label">Capstone &amp; Research</h3>
     </div>
 
      <!-- ODIN MISSION -->
     <div class="project-card odin-card">
       <div class="project-tag">Spacecraft Systems · Capstone · Slide Deck</div>
-      <div class="project-title">ODIN — Spacecraft Inspection Mission</div>
+      <h4 class="project-title">ODIN — Spacecraft Inspection Mission</h4>
       <p class="project-desc">
         Senior capstone design of ODIN (Optical Detection &amp; INspection), a heliocentric
         spacecraft that rendezvouses with and inspects ESA's Solar Orbiter to assess degradation
@@ -1342,7 +470,7 @@
         <!-- ODIN POSTERS -->
     <div class="project-card odin-pdf-card">
       <div class="project-tag">Mission Design · Showcase</div>
-      <div class="project-title">ODIN Design Showcase Posters</div>
+      <h4 class="project-title">ODIN Design Showcase Posters</h4>
       <p class="project-desc">
         Public-facing poster set for ODIN, summarizing the full spacecraft inspection mission across
         navigation and systems engineering; thermal, structures, and propulsion; and ADCS, payload,
@@ -1359,12 +487,12 @@
         <span class="tool-badge">OnShape</span>
       </div>
 
-      <div class="cad-viewer-wrap poster-preview" style="margin-top:1.5rem;">
+      <div class="cad-viewer-wrap poster-preview">
         <object
           data="assets/Design%20Showcase%20Posters.pdf#toolbar=1&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH&amp;zoom=page-width"
-          type="application/pdf">
+          type="application/pdf" aria-label="PDF preview; the full document is linked below">
           <iframe
-            src="assets/Design%20Showcase%20Posters.pdf#toolbar=1&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH&amp;zoom=page-width">
+            title="PDF preview" src="assets/Design%20Showcase%20Posters.pdf#toolbar=1&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH&amp;zoom=page-width">
           </iframe>
         </object>
         <div class="cad-viewer-caption">
@@ -1382,7 +510,7 @@
     <!-- ODIN COMMS SUBSYSTEM -->
     <div class="project-card odin-card odin-pdf-card">
       <div class="project-tag">Communications · C&amp;DH · Technical Report</div>
-      <div class="project-title">ODIN Communications &amp; C&amp;DH Subsystem</div>
+      <h4 class="project-title">ODIN Communications &amp; C&amp;DH Subsystem</h4>
       <p class="project-desc">
         Detailed subsystem report for ODIN's X-band deep-space link. Covers redundant transponders,
         TWTA and HGA/LGA architecture, a link budget holding ≥6 dB margin from 0.7–2.0 AU, CCSDS
@@ -1419,7 +547,7 @@
     <!-- ODIN FREEFLYER RF LINK ANALYSIS -->
     <div class="project-card odin-card">
       <div class="project-tag">Communications · Mission-Level Verification</div>
-      <div class="project-title">ODIN RF Link Analysis — FreeFlyer Verification</div>
+      <h4 class="project-title">ODIN RF Link Analysis — FreeFlyer Verification</h4>
       <p class="project-desc">
         Independent, mission-level check of the MATLAB link budget: ODIN is numerically propagated for
         1500 days in FreeFlyer (CDR Table&nbsp;6.1 elements, ~20&nbsp;km trailing co-orbit) while the tool
@@ -1433,7 +561,7 @@
         <span class="tool-badge">ESTRACK / DSN</span>
       </div>
 
-      <div class="qfh-story-intro" style="margin-top:1.1rem;">
+      <div class="qfh-story-intro">
         <div class="qfh-story-kicker">1500-Day Multi-Mode Propagation</div>
         <p>
           Downlink availability is geometry-driven — a station has to be visible past Earth-limb/Sun
@@ -1444,7 +572,7 @@
         </p>
       </div>
 
-      <div class="cad-viewer-wrap" style="margin-top:0.75rem;">
+      <div class="cad-viewer-wrap">
         <a href="assets/Screenshot%202026-07-12%20180818.png" target="_blank" rel="noopener">
           <img src="assets/Screenshot%202026-07-12%20180818.png" alt="FreeFlyer ODIN RF Link Analysis workspace — MissionView orbit geometry alongside downlink data rate, RF link margin, HGA C/N, and received power plots">
         </a>
@@ -1454,8 +582,8 @@
         </div>
       </div>
 
-      <div class="cad-viewer-wrap" style="margin-top:0.75rem;">
-        <video controls preload="metadata" poster="assets/Screenshot%202026-07-12%20180818.png" style="width:100%;display:block;background:#000;">
+      <div class="cad-viewer-wrap">
+        <video controls aria-label="FreeFlyer simulation of the ODIN orbit and RF link" preload="metadata" poster="assets/Screenshot%202026-07-12%20180818.png">
           <source src="assets/ODIN-FreeFlyer-demo-web.mp4" type="video/mp4">
           Your browser does not support embedded video.
         </video>
@@ -1465,11 +593,11 @@
         </div>
       </div>
 
-      <div class="project-docs" style="margin-top:0.75rem;">
+      <div class="project-docs">
         <a href="assets/ODIN.MissionPlan" class="doc-link" download>Download FreeFlyer Mission Plan (.MissionPlan)</a>
         <a href="assets/ODIN_FreeFlyer_Script.txt" class="doc-link" target="_blank" rel="noopener">View FreeFlyer Script (.txt)</a>
       </div>
-      <p style="font-family:var(--mono);font-size:10.5px;color:var(--text-dim);letter-spacing:0.02em;line-height:1.6;margin-top:0.6rem;max-width:640px;">
+      <p class="fine-print">
         Requires FreeFlyer to open; references a stock antenna-pattern sample file included with the FreeFlyer install.
       </p>
     </div>
@@ -1477,7 +605,7 @@
         <!-- MOON GROUND STATION — FEATURED FULL-WIDTH STORY GALLERY -->
     <div class="project-card span-2">
       <div class="project-tag">RF Hardware · Satellite Ground Station · Iterative Debugging · Tracking Control</div>
-      <div class="project-title">MOON Ground Station — From 137 MHz LEO Receiver to Autonomous GEO Station</div>
+      <h4 class="project-title">MOON Ground Station — From 137 MHz LEO Receiver to Autonomous GEO Station</h4>
       <p class="project-desc">
         MOON (Mission Operations &amp; Observation Nexus) is a student-built satellite ground-station effort
         in the HRVIP Lab. My work started with turning low-energy 137 MHz Meteor-M2-3/M2-4 downlinks into
@@ -1535,7 +663,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">01 · Signal path validation</div>
-            <h4>We first proved that Meteor data could be received at all.</h4>
+            <h5>We first proved that Meteor data could be received at all.</h5>
             <p>
               The first experiments used a manually tracked V-dipole to receive Meteor-M2-3. A low
               elevation pass under 15° only produced a partial sync and a thin image sliver, but later
@@ -1552,7 +680,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">02 · QFH fabrication</div>
-            <h4>We moved from hand tracking to a passive 137 MHz QFH antenna.</h4>
+            <h5>We moved from hand tracking to a passive 137 MHz QFH antenna.</h5>
             <p>
               After the V-dipole proved the pipeline, we built a quadrifilar helix antenna for passive
               Meteor LRPT reception. To preserve the QFH geometry, we designed an Onshape drilling
@@ -1569,7 +697,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">03 · Early QFH failures</div>
-            <h4>Dropouts were not random; they pointed to environment and setup problems.</h4>
+            <h5>Dropouts were not random; they pointed to environment and setup problems.</h5>
             <p>
               Early QFH tests in Sacramento, Russell parking structure, and Spafford Field showed that
               the antenna could receive passively, but black bands and grainy products persisted. The
@@ -1587,7 +715,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">04 · Mounting height and multipath</div>
-            <h4>Raising the antenna changed the RF behavior.</h4>
+            <h5>Raising the antenna changed the RF behavior.</h5>
             <p>
               At Spafford Field, even with clear line-of-sight, we kept seeing signal dropouts. We
               hypothesized ground-reflected multipath: when the QFH sat too close to the ground, reflected
@@ -1604,7 +732,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">05 · First clean pass</div>
-            <h4>Nugget Fields produced the first continuous high-fidelity reception.</h4>
+            <h5>Nugget Fields produced the first continuous high-fidelity reception.</h5>
             <p>
               We moved to a more open field and nearly doubled the antenna mast height. That combination
               finally gave a continuous, high-SNR QPSK demodulation through the full pass and produced a
@@ -1621,7 +749,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">06 · Image product</div>
-            <h4>The decoded data became a real Earth-observation product.</h4>
+            <h5>The decoded data became a real Earth-observation product.</h5>
             <p>
               The corrected false-color output made the system-level success visible: clouds, coastline,
               land, and surface features were recovered from the pass. The final product was not just a
@@ -1638,7 +766,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">07 · Map alignment</div>
-            <h4>Georeferencing turned the image into a technical check.</h4>
+            <h5>Georeferencing turned the image into a technical check.</h5>
             <p>
               After rectifying the pass and overlaying coastlines, we could verify more than visual quality.
               The map-aligned product checked that the timing, pass geometry, and processing chain were
@@ -1654,7 +782,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">08 · Orbital context</div>
-            <h4>The global projection connected the pass to the mission geometry.</h4>
+            <h5>The global projection connected the pass to the mission geometry.</h5>
             <p>
               Projecting the swath onto a world map showed where the received data came from in the
               larger orbital path. This made the project feel less like an isolated RF demo and more like a
@@ -1670,7 +798,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">09 · Rooftop interference campaign</div>
-            <h4>The permanent rooftop site introduced a different failure mode: 0 SNR.</h4>
+            <h5>The permanent rooftop site introduced a different failure mode: 0 SNR.</h5>
             <p>
               After the field success, we tested the QFH at the planned rooftop location. The antenna was
               raised above roof walls and HVAC structures, but the spectrum was highly saturated and the
@@ -1689,7 +817,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">10 · Variable isolation and hardware validation</div>
-            <h4>Field A/B tests proved the receiver chain was functional.</h4>
+            <h5>Field A/B tests proved the receiver chain was functional.</h5>
             <p>
               To separate rooftop interference from hardware failure, we returned to Nugget Fields and
               ran three configurations. SDR-only reception immediately synchronized at about 8 dB SNR;
@@ -1722,7 +850,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">11 · GEO receive chain assembly</div>
-            <h4>A repurposed DirecTV dish stepped in for the gain the QFH couldn't provide.</h4>
+            <h5>A repurposed DirecTV dish stepped in for the gain the QFH couldn't provide.</h5>
             <p>
               GEO downlinks need substantially more antenna gain than a passive QFH can deliver, so we
               adapted a discarded DirecTV parabolic dish as the front end for L-band reception, feeding
@@ -1738,7 +866,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">12 · Feed fabrication</div>
-            <h4>A handmade cantenna feed replaced the dish's stock LNB.</h4>
+            <h5>A handmade cantenna feed replaced the dish's stock LNB.</h5>
             <p>
               The dish's original receiver was swapped for a fabricated cylindrical cantenna tuned for
               L-band. A custom 3D-printed clamp holds the feed near the dish's focal point while still
@@ -1754,7 +882,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">13 · First GEO capture</div>
-            <h4>The chain returned a recognizable full-disk GOES image.</h4>
+            <h5>The chain returned a recognizable full-disk GOES image.</h5>
             <p>
               An early pass through the dish and cantenna feed produced a false-color ABI composite
               showing weather over the Pacific and the North American coastline. Visible horizontal
@@ -1771,7 +899,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">14 · Proof of concept</div>
-            <h4>Before committing to the build, we checked whether the repurposed dish could even catch GOES.</h4>
+            <h5>Before committing to the build, we checked whether the repurposed dish could even catch GOES.</h5>
             <p>
               With the cantenna feed in hand, we held the DirecTV dish up as a quick proof-of-concept test —
               confirming there was a realistic shot at catching the GOES downlink before investing further
@@ -1803,7 +931,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">15 · Clearing the rooftop</div>
-            <h4>We took down the old antenna to make room for a permanent GOES dish.</h4>
+            <h5>We took down the old antenna to make room for a permanent GOES dish.</h5>
             <p>
               Before the 8-ft reflector could go up, the rooftop site had to be cleared. We disassembled
               the prior antenna hardware from the mast, marking this spot as the intended permanent home
@@ -1819,7 +947,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">16 · Rebuild and refurbishment</div>
-            <h4>The dish needed a full rebuild before it could go back on the air.</h4>
+            <h5>The dish needed a full rebuild before it could go back on the air.</h5>
             <p>
               The reflector's mesh, ribs, and mount were cleaned up and refurbished, and we built a new
               cantenna feed for it from scratch rather than reusing the Phase 2 design — giving this dish
@@ -1835,7 +963,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">17 · Feed integration and pointing</div>
-            <h4>Centering the new feed on the focal point took hands-on iteration.</h4>
+            <h5>Centering the new feed on the focal point took hands-on iteration.</h5>
             <p>
               As with the cantenna on the DirecTV dish, feed position directly drove signal quality. We
               adjusted the new feed's standoff distance and centering on the refurbished reflector by eye
@@ -1851,7 +979,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">18 · Design review</div>
-            <h4>A second pair of eyes helped catch geometry issues before the permanent mount.</h4>
+            <h5>A second pair of eyes helped catch geometry issues before the permanent mount.</h5>
             <p>
               Before committing to a rooftop install, we walked through the feed geometry and mount
               stability with a mentor familiar with parabolic reflector antennas — checking focal offset,
@@ -1867,7 +995,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">19 · First GOES HRIT sync</div>
-            <h4>The rebuilt dish locked onto the GOES HRIT downlink at 1694.1 MHz — decisively.</h4>
+            <h5>The rebuilt dish locked onto the GOES HRIT downlink at 1694.1 MHz — decisively.</h5>
             <p>
               SatDump showed a clean signal envelope in the FFT and waterfall, with the BPSK demodulator
               holding a steady 13 dB SNR and constant lock, versus roughly 2 dB SNR on the Phase 2
@@ -1884,7 +1012,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">20 · Banding resolved</div>
-            <h4>The horizontal banding from Phase 2's first GEO capture is gone.</h4>
+            <h5>The horizontal banding from Phase 2's first GEO capture is gone.</h5>
             <p>
               Where the Phase 2 ABI composite showed visible sync-timing banding, this full-disk
               false-color capture came through clean — confirming the timing and sync issues flagged as an
@@ -1900,7 +1028,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">21 · Himawari AHI milestone</div>
-            <h4>The second dish also pulled in Japan's Himawari-9 AHI broadcast.</h4>
+            <h5>The second dish also pulled in Japan's Himawari-9 AHI broadcast.</h5>
             <p>
               Beyond GOES, the larger aperture picked up the Advanced Himawari Imager downlink, producing
               a clean full-disk longwave-IR composite. A false-color AHI product is still being tuned and
@@ -1951,7 +1079,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">22 · Mount geometry &amp; pointing software</div>
-            <h4>A polar mount is not an elevation hinge, and the software had to know that.</h4>
+            <h5>A polar mount is not an elevation hinge, and the software had to know that.</h5>
             <p>
               The original actuator math treated the dish like an az/el mount and targeted GOES-18's ~42.7°
               elevation. Working through the geometry showed the actuator drives east-west rotation about the
@@ -1965,12 +1093,12 @@
         </article>
 
         <article class="story-card">
-          <video autoplay muted loop playsinline preload="metadata" poster="assets/moon_encoder_pid_demo_poster.jpg" aria-label="Earlier printed encoder housing with a limit-switch arc on the dish mount, turning as the actuator drives the dish">
+          <video controls autoplay muted loop playsinline preload="metadata" poster="assets/moon_encoder_pid_demo_poster.jpg" aria-label="Earlier printed encoder housing with a limit-switch arc on the dish mount, turning as the actuator drives the dish">
             <source src="assets/moon_encoder_pid_demo.mp4" type="video/mp4">
           </video>
           <div class="story-copy">
             <div class="story-step">23 · Position sensing, first encoder housing</div>
-            <h4>The actuator's own feedback couldn't be trusted, so the angle is read at the pivot.</h4>
+            <h5>The actuator's own feedback couldn't be trusted, so the angle is read at the pivot.</h5>
             <p>
               The first plan counted the actuator's internal reed-switch pulses after a homing move. On an
               actuator this old, that feedback proved unreliable, so the dish angle is now read directly by an
@@ -1988,7 +1116,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">24 · Current mount &amp; final firmware</div>
-            <h4>A swept printed mount and Luis's firmware hold the dish at a commanded angle.</h4>
+            <h5>A swept printed mount and Luis's firmware hold the dish at a commanded angle.</h5>
             <p>
               The swept mount above is the version on the dish now. Luis Nuñez Lopez wrote the final
               firmware, controller_final: a 50&nbsp;Hz PID loop on encoder angle that slows inside 1.5° and
@@ -2007,7 +1135,7 @@
           </a>
           <div class="story-copy">
             <div class="story-step">25 · Controller hardware</div>
-            <h4>Bench-verified electronics, and a motor driver that had to be replaced.</h4>
+            <h5>Bench-verified electronics, and a motor driver that had to be replaced.</h5>
             <p>
               The actuator motor was confirmed on a bench supply before any control code ran. The board pairs
               an Arduino-compatible microcontroller with the motor driver, panel buttons for jogging the dish
@@ -2020,7 +1148,7 @@
         </article>
       </div>
 
-      <p style="font-family:var(--mono);font-size:10.5px;color:var(--text-dim);letter-spacing:0.02em;line-height:1.6;margin-top:1rem;max-width:680px;">
+      <p class="next-up">
         Next up: remount the dish, bring the SNR-peaking loop up on the real dish and RTL-SDR, and close the
         outer loop from satellite position to peak signal, moving MOON from manual aiming toward a fully
         autonomous passive ground segment.
@@ -2028,14 +1156,13 @@
     </div>
 
     <div class="project-divider">
-      <span class="project-divider-label">Personal Projects</span>
-      <div class="project-divider-line"></div>
+      <h3 class="project-divider-label">Personal Projects</h3>
     </div>
 
        <!-- SPH SIM -->
 <div class="project-card span-2">
   <div class="project-tag">Numerical Simulation · NeuralX</div>
-  <div class="project-title">GPU SPH Fluid Simulation</div>
+  <h4 class="project-title">GPU SPH Fluid Simulation</h4>
   <p class="project-desc">
     Real-time weakly compressible Smoothed Particle Hydrodynamics simulation built during a
     research internship at NeuralX. Developed a Unity compute-shader pipeline for water-like
@@ -2078,7 +1205,7 @@
   </div>
 
   <div class="cad-viewer-wrap">
-    <video controls preload="metadata" poster="assets/sph_fluid_render_poster.jpg" style="width:100%;display:block;background:#000;">
+    <video controls aria-label="Raymarched fluid surface simulation" preload="metadata" poster="assets/sph_fluid_render_poster.jpg">
       <source src="assets/Demo-3-compressed.mp4" type="video/mp4">
       Your browser does not support embedded video.
     </video>
@@ -2087,8 +1214,8 @@
     </div>
   </div>
 
-  <div class="cad-viewer-wrap" style="margin-top:0.75rem;">
-    <video controls preload="metadata" poster="assets/sph_particle_collision_poster.jpg" style="width:100%;display:block;background:#000;">
+  <div class="cad-viewer-wrap">
+    <video controls aria-label="Particle collision test" preload="metadata" poster="assets/sph_particle_collision_poster.jpg">
       <source src="assets/Demos-4-compressed.mp4" type="video/mp4">
       Your browser does not support embedded video.
     </video>
@@ -2106,12 +1233,12 @@
     </p>
   </div>
 
-  <div class="cad-viewer-wrap" style="margin-top:0.75rem;">
+  <div class="cad-viewer-wrap">
     <details>
-      <summary style="cursor:pointer;padding:0.85rem 1.1rem;font-family:var(--mono);font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);">
+      <summary>
         Unity C# manager · high-level GPU solver dispatch order
       </summary>
-      <pre style="margin:0;padding:1.2rem;overflow:auto;border-top:1px solid var(--border);background:#080b10;color:#e8e4d8;font-size:11px;line-height:1.6;font-family:var(--mono);"><code>// Simplified Unity C# solver loop
+      <pre tabindex="0" role="region" aria-label="Source code"><code>// Simplified Unity C# solver loop
 void FixedUpdate()
 {
     // 1. Predict / clear buffers
@@ -2138,12 +1265,12 @@ void FixedUpdate()
     </details>
   </div>
 
-  <div class="cad-viewer-wrap" style="margin-top:0.75rem;">
+  <div class="cad-viewer-wrap">
     <details>
-      <summary style="cursor:pointer;padding:0.85rem 1.1rem;font-family:var(--mono);font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);">
+      <summary>
         HLSL compute shader · density estimate + Tait EOS pressure
       </summary>
-      <pre style="margin:0;padding:1.2rem;overflow:auto;border-top:1px solid var(--border);background:#080b10;color:#e8e4d8;font-size:11px;line-height:1.6;font-family:var(--mono);"><code>// Simplified HLSL density + pressure kernel
+      <pre tabindex="0" role="region" aria-label="Source code"><code>// Simplified HLSL density + pressure kernel
 [numthreads(128, 1, 1)]
 void ComputeDensityPressure(uint3 id : SV_DispatchThreadID)
 {
@@ -2187,12 +1314,12 @@ void ComputeDensityPressure(uint3 id : SV_DispatchThreadID)
     </details>
   </div>
 
-  <div class="cad-viewer-wrap" style="margin-top:0.75rem;">
+  <div class="cad-viewer-wrap">
     <details>
-      <summary style="cursor:pointer;padding:0.85rem 1.1rem;font-family:var(--mono);font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);">
+      <summary>
         HLSL compute shader · pressure, viscosity, XSPH smoothing, and integration
       </summary>
-      <pre style="margin:0;padding:1.2rem;overflow:auto;border-top:1px solid var(--border);background:#080b10;color:#e8e4d8;font-size:11px;line-height:1.6;font-family:var(--mono);"><code>// Simplified force kernel
+      <pre tabindex="0" role="region" aria-label="Source code"><code>// Simplified force kernel
 [numthreads(128, 1, 1)]
 void ComputeForces(uint3 id : SV_DispatchThreadID)
 {
@@ -2245,14 +1372,13 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
 </div>
 
     <div class="project-divider">
-      <span class="project-divider-label">Course Projects</span>
-      <div class="project-divider-line"></div>
+      <h3 class="project-divider-label">Course Projects</h3>
     </div>
 
     <!-- SUPERSONIC WEDGE -->
 <div class="project-card">
   <div class="project-tag">Compressible Aerodynamics</div>
-  <div class="project-title">Supersonic Wedge Shock-Wave Analysis</div>
+  <h4 class="project-title">Supersonic Wedge Shock-Wave Analysis</h4>
   <p class="project-desc">
     Study of oblique-shock formation over a 2-D wedge at Mach 2.0, 2.5, and 3.0 with 5°, 10°,
     and 15° half-angles. Compared shock angles from the θ–β–M relation, Schlieren imagery, and
@@ -2264,18 +1390,18 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
     <span class="tool-badge">θ–β–M</span>
   </div>
 
-  <div class="cad-viewer-wrap" style="margin-top:1.5rem;">
+  <div class="cad-viewer-wrap">
     <object
       data="assets/EAE198_project.pdf"
-      type="application/pdf"
+      type="application/pdf" aria-label="PDF preview; the full document is linked below"
       width="100%"
       height="520"
-      style="display:block;background:#111820;">
+     >
       <iframe
-        src="assets/EAE198_project.pdf"
+        title="PDF preview" src="assets/EAE198_project.pdf"
         width="100%"
         height="520"
-        style="border:0;background:#111820;">
+       >
       </iframe>
     </object>
     <div class="cad-viewer-caption">
@@ -2291,7 +1417,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
     <!-- TRUSS-BRACED WING AEROELASTICITY -->
 <div class="project-card">
   <div class="project-tag">Aeroelasticity · EME 139</div>
-  <div class="project-title">Truss-Braced Wing — Flutter &amp; Divergence Prediction</div>
+  <h4 class="project-title">Truss-Braced Wing — Flutter &amp; Divergence Prediction</h4>
   <p class="project-desc">
     Team term project modeling the dynamic and aeroelastic behavior of a truss-braced aircraft
     wing. Built a simplified 1D Euler-Bernoulli beam model alongside a higher-fidelity Patran/Nastran
@@ -2307,18 +1433,18 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
     <span class="tool-badge">Flutter & Divergence</span>
   </div>
 
-  <div class="cad-viewer-wrap" style="margin-top:1.5rem;">
+  <div class="cad-viewer-wrap">
     <object
       data="assets/EME%20139%20Team%20Term%20Paper%20Final%20Report.pdf"
-      type="application/pdf"
+      type="application/pdf" aria-label="PDF preview; the full document is linked below"
       width="100%"
       height="520"
-      style="display:block;background:#111820;">
+     >
       <iframe
-        src="assets/EME%20139%20Team%20Term%20Paper%20Final%20Report.pdf"
+        title="PDF preview" src="assets/EME%20139%20Team%20Term%20Paper%20Final%20Report.pdf"
         width="100%"
         height="520"
-        style="border:0;background:#111820;">
+       >
       </iframe>
     </object>
     <div class="cad-viewer-caption">
@@ -2334,7 +1460,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
     <!-- EME 165 NUMERICAL CONDUCTION PROJECT -->
 <div class="project-card">
   <div class="project-tag">Heat Transfer · EME 165</div>
-  <div class="project-title">Post-Harvest Refrigeration — Transient Conduction of a Cantaloupe</div>
+  <h4 class="project-title">Post-Harvest Refrigeration — Transient Conduction of a Cantaloupe</h4>
   <p class="project-desc">
     Numerical conduction project modeling a cantaloupe as a three-layer sphere (seed cavity, mesocarp,
     rind) cooled by forced-air convection. Checked whether a lumped-capacitance approximation was valid,
@@ -2350,18 +1476,18 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
     <span class="tool-badge">Numerical Methods</span>
   </div>
 
-  <div class="cad-viewer-wrap" style="margin-top:1.5rem;">
+  <div class="cad-viewer-wrap">
     <object
       data="assets/EME 165 Project_statement-2.pdf"
-      type="application/pdf"
+      type="application/pdf" aria-label="PDF preview; the full document is linked below"
       width="100%"
       height="520"
-      style="display:block;background:#111820;">
+     >
       <iframe
-        src="assets/EME 165 Project_statement-2.pdf"
+        title="PDF preview" src="assets/EME 165 Project_statement-2.pdf"
         width="100%"
         height="520"
-        style="border:0;background:#111820;">
+       >
       </iframe>
     </object>
     <div class="cad-viewer-caption">
@@ -2383,9 +1509,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
 <!-- TECHNICAL REPORTS & COURSEWORK -->
 <section id="reports">
   <div class="section-header">
-    <span class="section-index">03</span>
     <h2>Technical Reports &amp; Coursework</h2>
-    <div class="section-line"></div>
   </div>
   <div class="docs-list">
 
@@ -2451,9 +1575,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
 <!-- EXPERIENCE -->
 <section id="experience">
   <div class="section-header">
-    <span class="section-index">04</span>
     <h2>Experience</h2>
-    <div class="section-line"></div>
   </div>
   <div class="experience-list">
 
@@ -2463,7 +1585,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
         <div class="exp-type">Internship</div>
       </div>
       <div class="exp-content">
-        <div class="exp-role">Mission Test &amp; Operations Intern</div>
+        <h3 class="exp-role">Mission Test &amp; Operations Intern</h3>
         <div class="exp-org">ispace, inc. · Tokyo, Japan</div>
         <div class="exp-desc">
           <ul>
@@ -2483,7 +1605,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
         <div class="exp-type">Research</div>
       </div>
       <div class="exp-content">
-        <div class="exp-role">Research Assistant</div>
+        <h3 class="exp-role">Research Assistant</h3>
         <div class="exp-org">HRVIP Lab · MOON Initiative · UC Davis · Remote from Tokyo since Sep 2026</div>
         <div class="exp-desc">
           <ul>
@@ -2501,7 +1623,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
         <div class="exp-type">Capstone</div>
       </div>
       <div class="exp-content">
-        <div class="exp-role">Communications &amp; C&amp;DH Lead</div>
+        <h3 class="exp-role">Communications &amp; C&amp;DH Lead</h3>
         <div class="exp-org">ODIN Spacecraft Inspection Mission · UC Davis</div>
         <div class="exp-desc">
           <ul>
@@ -2519,7 +1641,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
         <div class="exp-type">Capstone</div>
       </div>
       <div class="exp-content">
-        <div class="exp-role">Payload Lead</div>
+        <h3 class="exp-role">Payload Lead</h3>
         <div class="exp-org">Spacecraft Inspection Mission Redesign · UC Davis</div>
         <div class="exp-desc">
           <ul>
@@ -2536,7 +1658,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
         <div class="exp-type">Internship</div>
       </div>
       <div class="exp-content">
-        <div class="exp-role">Research Intern</div>
+        <h3 class="exp-role">Research Intern</h3>
         <div class="exp-org">NeuralX</div>
         <div class="exp-desc">
           <ul>
@@ -2553,7 +1675,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
         <div class="exp-type">Research</div>
       </div>
       <div class="exp-content">
-        <div class="exp-role">Research Assistant</div>
+        <h3 class="exp-role">Research Assistant</h3>
         <div class="exp-org">Computational Flow Physics &amp; Aeroacoustics Lab · UC Davis</div>
         <div class="exp-desc">
           <ul>
@@ -2570,7 +1692,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
         <div class="exp-type">Rocketry</div>
       </div>
       <div class="exp-content">
-        <div class="exp-role">Team Member</div>
+        <h3 class="exp-role">Team Member</h3>
         <div class="exp-org">Aggie Propulsion &amp; Rocketry Lab · UC Davis</div>
         <div class="exp-desc">
           <ul>
@@ -2587,14 +1709,12 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
 <!-- SKILLS -->
 <section id="skills">
   <div class="section-header">
-    <span class="section-index">05</span>
     <h2>Skills</h2>
-    <div class="section-line"></div>
   </div>
   <div class="skills-grid">
 
     <div class="skill-group">
-      <div class="skill-group-label">Software & Simulation</div>
+      <h3 class="skill-group-label">Software & Simulation</h3>
       <div class="skill-tags">
         <span class="skill-tag">MATLAB</span>
         <span class="skill-tag">Simulink</span>
@@ -2608,7 +1728,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
     </div>
 
     <div class="skill-group">
-      <div class="skill-group-label">CAD & FEA</div>
+      <h3 class="skill-group-label">CAD & FEA</h3>
       <div class="skill-tags">
         <span class="skill-tag">SolidWorks</span>
         <span class="skill-tag">OnShape</span>
@@ -2620,7 +1740,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
     </div>
 
     <div class="skill-group">
-      <div class="skill-group-label">Programming</div>
+      <h3 class="skill-group-label">Programming</h3>
       <div class="skill-tags">
         <span class="skill-tag">Python</span>
         <span class="skill-tag">C#</span>
@@ -2632,7 +1752,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
     </div>
 
     <div class="skill-group">
-      <div class="skill-group-label">Engineering Analysis</div>
+      <h3 class="skill-group-label">Engineering Analysis</h3>
       <div class="skill-tags">
         <span class="skill-tag">Orbital Mechanics</span>
         <span class="skill-tag">Link Budgets</span>
@@ -2646,7 +1766,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
     </div>
 
     <div class="skill-group">
-      <div class="skill-group-label">Hardware & Lab</div>
+      <h3 class="skill-group-label">Hardware & Lab</h3>
       <div class="skill-tags">
         <span class="skill-tag">RTL-SDR</span>
         <span class="skill-tag">QFH Antenna</span>
@@ -2661,7 +1781,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
     </div>
 
     <div class="skill-group">
-      <div class="skill-group-label">Tools & Docs</div>
+      <h3 class="skill-group-label">Tools & Docs</h3>
       <div class="skill-tags">
         <span class="skill-tag">Git</span>
         <span class="skill-tag">LaTeX</span>
@@ -2677,9 +1797,7 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
 <!-- CONTACT -->
 <section id="contact">
   <div class="section-header">
-    <span class="section-index">06</span>
     <h2>Contact</h2>
-    <div class="section-line"></div>
   </div>
   <div class="contact-inner">
     <div class="contact-text">
@@ -2713,12 +1831,22 @@ void ComputeForces(uint3 id : SV_DispatchThreadID)
   </div>
 </section>
 
+</main>
+
 <footer>
-  <p>© 2026 Kai Hori</p>
-  <p>Built with GitHub Pages</p>
+  <div class="stripes" aria-hidden="true"></div>
+  <div class="footer-text">
+    <p>© 2026 Kai Hori</p>
+    <p>Built with GitHub Pages</p>
+  </div>
 </footer>
 
 <script>
+  // Respect the visitor's reduced-motion setting for the one autoplaying clip.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+  }
+
   // PDF link fallback for deployment filename mismatches.
   // Primary layout: index.html + resume in root, all other PDFs/images in assets/.
   // If a renamed PDF returns 404, try the alternate filenames listed in data-fallbacks.
