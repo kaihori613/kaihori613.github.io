@@ -53,12 +53,12 @@ html { scroll-padding-top: 5rem; }
 /* Home: opens on Earth, as received by the MOON ground station. The lower part of
    the picture is darkened in the file itself so the white name stays readable. */
 .hero { padding-top: 0.5rem; }
-.hero-img { position: relative; container-type: inline-size; width: min(100%, 160vh); margin: 0 auto; }
+.hero-img { position: relative; container-type: inline-size; width: min(100%, 155vh); margin: 0 auto; }
 .hero-img > a { display: block; background: radial-gradient(circle 49.5cqw at 50% 122.6%, #10264f 99.5%, transparent 100%); }
 .hero-img img { height: auto; }
 .hero h1 { position: absolute; inset: auto 0 2.2cqw; text-align: center; font-size: 18cqw; line-height: 0.8; letter-spacing: -0.05em; text-indent: -0.05em; text-transform: uppercase; white-space: nowrap; color: var(--paper); pointer-events: none; }
-.hero-text { display: grid; grid-template-columns: 11fr 9fr; align-items: end; gap: 1.25rem clamp(2rem, 8vw, 7.5rem); padding: 1.5rem var(--pad) 0; }
-.hero-title { max-width: none; font-size: clamp(1.5rem, 1rem + 2vw, 2.75rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; }
+.hero-title { max-width: none; padding: 1.5rem var(--pad) 0; font-size: clamp(1.5rem, 1rem + 2vw, 2.75rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; }
+.hero-credit { max-width: none; padding: 0 var(--pad) 0.75rem; text-align: center; text-wrap: balance; }
 .hero-credit a { display: inline-block; padding: 0.125rem 0; }
 
 /* Home: short introduction */
@@ -203,7 +203,7 @@ pre { margin: 0.5rem 0 1rem; padding: 1.25rem; overflow: auto; background: var(-
   .work h3, .work .kind, .work .plate { grid-column: 1 / -1; }
   .work .what, .work .when { grid-row: 4; align-self: start; }
   .work .when { grid-column: 2; }
-  .lead, .hello, .hero-text { grid-template-columns: minmax(0, 1fr); }
+  .lead, .hello { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 48rem) {
   .site-header { grid-template-columns: 1fr; }
@@ -211,6 +211,7 @@ pre { margin: 0.5rem 0 1rem; padding: 1.25rem; overflow: auto; background: var(-
   .site-header nav { justify-self: start; }
   .site-header { padding-block: 0.625rem; }
   .work { padding-top: 2.5rem; }
+  .hero-credit { text-align: left; text-wrap: wrap; }
   .hello dl > div { grid-template-columns: minmax(0, 1fr); }
   .work h3, .work .kind { text-align: left; }
   .statement p.big { text-indent: 0; line-height: 1.1; }
