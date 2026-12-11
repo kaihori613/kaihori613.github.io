@@ -1,11 +1,10 @@
 // Tokyo time in the header and footer, refreshed once a minute.
 const clocks = document.querySelectorAll('[data-clock]');
 const tokyo = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit' });
-const tokyoHour = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', hour: 'numeric', hourCycle: 'h23' });
-const sky = document.querySelector('.site-header .clock');
+const today = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tokyo', day: '2-digit', month: 'short', year: '2-digit' });
+const dates = document.querySelectorAll('[data-date]');
 const tick = () => {
-  const hour = Number(tokyoHour.format(new Date()));
-  if (sky) sky.className = `clock ${hour >= 6 && hour < 18 ? 'day' : 'night'}`;
+  dates.forEach((d) => { d.textContent = today.format(new Date()); });
   clocks.forEach((c) => { c.textContent = tokyo.format(new Date()); });
   setTimeout(tick, 60000 - (Date.now() % 60000));
 };
