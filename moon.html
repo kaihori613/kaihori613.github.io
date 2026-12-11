@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOON Ground Station | Kai Hori</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="name" href="index.html">Kai Hori</a>
+  <nav aria-label="Main"><ul><li><a href="index.html">Work</a></li><li><a href="coursework.html">Coursework</a></li><li><a href="about.html">About</a></li><li><a href="about.html#contact">Contact</a></li></ul></nav>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="page">
+<div class="page-head">
+  <h1>MOON Ground Station</h1>
+  <p>RF Hardware · Satellite Ground Station · Iterative Debugging · Tracking Control</p>
+</div>
+<div class="project">
+<h2>MOON Ground Station — From 137 MHz LEO Receiver to Autonomous GEO Station</h2>
+      <p class="project-desc">
+        MOON (Mission Operations &amp; Observation Nexus) is a student-built satellite ground-station effort
+        in the HRVIP Lab. My work started with turning low-energy 137 MHz Meteor-M2-3/M2-4 downlinks into
+        usable imagery by building and debugging the full receive chain: antenna hardware, SDR
+        configuration, gain staging, filtering, cable shielding, pass planning, demodulation, decoding, and
+        image products. The project evolved from hand-tracked V-dipole tests to a custom QFH antenna,
+        rooftop interference studies, and NanoVNA validation, then moved up to L-band: a repurposed
+        DirecTV dish, and a rebuilt 8-ft dish that now receives GOES HRIT and Himawari full-disk imagery.
+        The current phase is closed-loop actuator control so the 8-ft dish can point itself.
+      </p>
+      <div class="project-tools">
+        <span class="tool-badge">RTL-SDR V4</span>
+        <span class="tool-badge">SatDump</span>
+        <span class="tool-badge">SDR#</span>
+        <span class="tool-badge">Meteor LRPT</span>
+        <span class="tool-badge">137 MHz</span>
+        <span class="tool-badge">QFH Antenna</span>
+        <span class="tool-badge">Nooelec SAWbird</span>
+        <span class="tool-badge">NanoVNA</span>
+        <span class="tool-badge">QPSK</span>
+        <span class="tool-badge">Onshape</span>
+        <span class="tool-badge">RG6 Coax</span>
+        <span class="tool-badge">L-Band Dish</span>
+        <span class="tool-badge">8-ft Mesh Dish</span>
+        <span class="tool-badge">GOES HRIT</span>
+        <span class="tool-badge">Himawari AHI</span>
+        <span class="tool-badge">Polar Mount</span>
+        <span class="tool-badge">Linear Actuator</span>
+        <span class="tool-badge">Arduino</span>
+        <span class="tool-badge">AS5600 Encoder</span>
+        <span class="tool-badge">PID Control</span>
+        <span class="tool-badge">BTS7960</span>
+        <span class="tool-badge">Python</span>
+        <span class="tool-badge">SGP4 / TLE</span>
+      </div>
+      <div class="project-docs">
+        <a href="https://docs.google.com/document/d/1ly69OA6XXiGWTOXHYI4hj4g3MsM5K8_wVmu6nx5stwM/view?usp=sharing" class="doc-link" target="_blank" rel="noopener noreferrer">MOON Full Project Log</a>
+        <a href="https://github.com/kaihori613/MOON" class="doc-link" target="_blank" rel="noopener noreferrer">MOON Controller Firmware (GitHub)</a>
+      </div>
+
+      <div class="qfh-story-intro">
+        <h2>Engineering path: proof-of-signal → QFH build → field validation → rooftop debugging</h2>
+        <p>
+          The main lesson was that satellite reception is a complete system problem, not just an antenna
+          problem. A pass could fail because of low elevation, hand-tracking error, ground-reflected
+          multipath, over-amplified RF noise, cable shielding, filter behavior, or the local rooftop
+          environment. Each test was used to isolate one variable and decide the next configuration.
+        </p>
+      </div>
+
+      <div class="story-grid">
+        <article class="story-card">
+          <a href="assets/IMG_5963.jpeg" target="_blank" rel="noopener">
+            <img src="assets/IMG_5963.jpeg" alt="Fabricating the QFH antenna in the lab" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">01 · Signal path validation</div>
+            <h3>We first proved that Meteor data could be received at all.</h3>
+            <p>
+              The first experiments used a manually tracked V-dipole to receive Meteor-M2-3. A low
+              elevation pass under 15° only produced a partial sync and a thin image sliver, but later
+              higher-elevation passes produced full imagery with dropouts. These tests validated the
+              SDR# recording and SatDump METEOR processing workflow before committing to custom hardware.
+            </p>
+            <span class="story-outcome">Takeaway: reception was possible, but manual tracking was fragile</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/image_2.jpg" target="_blank" rel="noopener">
+            <img src="assets/image_2.jpg" alt="Open field test run with the QFH antenna, laptop, and operator" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">02 · QFH fabrication</div>
+            <h3>We moved from hand tracking to a passive 137 MHz QFH antenna.</h3>
+            <p>
+              After the V-dipole proved the pipeline, we built a quadrifilar helix antenna for passive
+              Meteor LRPT reception. To preserve the QFH geometry, we designed an Onshape drilling
+              template, placed eight copper-tube mounting holes at 90° intervals, soldered and sanded the
+              joints to reduce impedance, and weatherproofed the assembly with silicone coating.
+            </p>
+            <span class="story-outcome">Build: custom omnidirectional antenna for hands-free passes</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/msu_mr_rgb_MSA-rectified.jpg" target="_blank" rel="noopener">
+            <img src="assets/msu_mr_rgb_MSA-rectified.jpg" alt="Nighttime Meteor pass with black signal-loss bands before the successful run" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">03 · Early QFH failures</div>
+            <h3>Dropouts were not random; they pointed to environment and setup problems.</h3>
+            <p>
+              Early QFH tests in Sacramento, Russell parking structure, and Spafford Field showed that
+              the antenna could receive passively, but black bands and grainy products persisted. The
+              night pass taught us that useful Meteor imagery depends strongly on daytime lighting, while
+              repeated dropouts suggested mechanical handling, feed-cable vibration, obstructions, and
+              local RF conditions were still affecting the receive chain.
+            </p>
+            <span class="story-outcome">Lesson: image artifacts became diagnostics</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/image2.jpg" target="_blank" rel="noopener">
+            <img src="assets/image2.jpg" alt="Modified QFH test with the antenna raised about two feet higher" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">04 · Mounting height and multipath</div>
+            <h3>Raising the antenna changed the RF behavior.</h3>
+            <p>
+              At Spafford Field, even with clear line-of-sight, we kept seeing signal dropouts. We
+              hypothesized ground-reflected multipath: when the QFH sat too close to the ground, reflected
+              waves could distort the antenna pattern and reduce link quality. Raising the mast and using
+              a more stable 3D-printed tripod reduced handling motion and improved reception.
+            </p>
+            <span class="story-outcome">Fix: taller mast + stable tripod + cleaner field site</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/image3.jpg" target="_blank" rel="noopener">
+            <img src="assets/image3.jpg" alt="Live satellite decoding on a laptop during a successful field pass" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">05 · First clean pass</div>
+            <h3>Nugget Fields produced the first continuous high-fidelity reception.</h3>
+            <p>
+              We moved to a more open field and nearly doubled the antenna mast height. That combination
+              finally gave a continuous, high-SNR QPSK demodulation through the full pass and produced a
+              full-resolution image of western North America. This confirmed that the QFH, SDR, LNA/filter
+              chain, SatDump settings, and decode workflow could operate as a reliable system.
+            </p>
+            <span class="story-outcome">Breakthrough: complete Meteor image from a clean daytime pass</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/msu_mr_rgb_AVHRR_3a21_False_Color_corrected.png" target="_blank" rel="noopener">
+            <img src="assets/msu_mr_rgb_AVHRR_3a21_False_Color_corrected.png" alt="False-color full image capture from the successful Meteor pass" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">06 · Image product</div>
+            <h3>The decoded data became a real Earth-observation product.</h3>
+            <p>
+              The corrected false-color output made the system-level success visible: clouds, coastline,
+              land, and surface features were recovered from the pass. The final product was not just a
+              nice picture; it verified that acquisition, demodulation, decoding, and image processing were
+              all aligned well enough to produce usable satellite data.
+            </p>
+            <span class="story-outcome">Result: full-resolution Meteor image product</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/msu_mr_rgb_MSA_corrected_map%20%281%29.png" target="_blank" rel="noopener">
+            <img src="assets/msu_mr_rgb_MSA_corrected_map%20%281%29.png" alt="Rectified Meteor pass with coastlines from the successful QFH reception" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">07 · Map alignment</div>
+            <h3>Georeferencing turned the image into a technical check.</h3>
+            <p>
+              After rectifying the pass and overlaying coastlines, we could verify more than visual quality.
+              The map-aligned product checked that the timing, pass geometry, and processing chain were
+              consistent with the actual satellite track.
+            </p>
+            <span class="story-outcome">Check: decoded swath aligned with geography</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/rgb_msu_mr_rgb_AVHRR_3a21_False_Color_projected.png" target="_blank" rel="noopener">
+            <img src="assets/rgb_msu_mr_rgb_AVHRR_3a21_False_Color_projected.png" alt="Global map showing the footprint of the successful Meteor pass" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">08 · Orbital context</div>
+            <h3>The global projection connected the pass to the mission geometry.</h3>
+            <p>
+              Projecting the swath onto a world map showed where the received data came from in the
+              larger orbital path. This made the project feel less like an isolated RF demo and more like a
+              ground-station workflow capable of producing contextual Earth-observation data.
+            </p>
+            <span class="story-outcome">Context: one clean pass became a mapped observation</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/image.jpg" target="_blank" rel="noopener">
+            <img src="assets/image.jpg" alt="QFH antenna rooftop test near campus structures and possible RF interference sources" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">09 · Rooftop interference campaign</div>
+            <h3>The permanent rooftop site introduced a different failure mode: 0 SNR.</h3>
+            <p>
+              After the field success, we tested the QFH at the planned rooftop location. The antenna was
+              raised above roof walls and HVAC structures, but the spectrum was highly saturated and the
+              pass could not sync. We investigated wind-load constraints for a permanent mount, possible
+              metal reflections from HVAC equipment, nearby cell/powerline noise, and the risk of
+              over-driving the Nooelec SAWbird NOAA because its amplifier-filter-amplifier layout can
+              amplify broadband noise before filtering.
+            </p>
+            <span class="story-outcome">Problem isolated: the rooftop environment, not the basic antenna build</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/Meteor_m2_4.jpg" target="_blank" rel="noopener">
+            <img src="assets/Meteor_m2_4.jpg" alt="Decoded Meteor-M2 satellite image after a successful QFH pass" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">10 · Variable isolation and hardware validation</div>
+            <h3>Field A/B tests proved the receiver chain was functional.</h3>
+            <p>
+              To separate rooftop interference from hardware failure, we returned to Nugget Fields and
+              ran three configurations. SDR-only reception immediately synchronized at about 8 dB SNR;
+              adding the LNA increased peak SNR to about 11 dB; and the full SDR + LNA + filter chain
+              reached roughly 15-17 dB near zenith. We also switched from an SMA/RG6 mix to RG6-only
+              cabling after discovering the SMA segment was effectively acting like an antenna and pulling
+              unwanted signals into the chain.
+            </p>
+            <span class="story-outcome">Validation: antenna, LNA, filter, SDR, and RG6 chain worked in the field</span>
+          </div>
+        </article>
+      </div>
+
+      
+      <div class="qfh-story-intro">
+        <h2>Phase 2 · GEO Weather Imagery — Repurposed L-Band Dish</h2>
+        <p>
+          With the LEO receive chain validated, the next objective is full-disk Earth imagery from GEO
+          weather satellites. Because GEO downlinks require much higher gain than the QFH can provide,
+          we repurposed a DirecTV parabolic dish and fabricated a handmade cylindrical cantenna feed.
+          A custom 3D-printed clamp supports the feed near the dish focal region while allowing its
+          position and pointing to be adjusted during L-band reception tests.
+        </p>
+      </div>
+
+      <div class="story-grid">
+        <article class="story-card">
+          <a href="assets/IMG_8202.jpeg" target="_blank" rel="noopener">
+            <img src="assets/IMG_8202.jpeg" alt="Modified DirecTV satellite dish fitted with a handmade L-band cantenna feed" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">11 · GEO receive chain assembly</div>
+            <h3>A repurposed DirecTV dish stepped in for the gain the QFH couldn't provide.</h3>
+            <p>
+              GEO downlinks need substantially more antenna gain than a passive QFH can deliver, so we
+              adapted a discarded DirecTV parabolic dish as the front end for L-band reception, feeding
+              the same SDR-based receive chain used for the LEO Meteor work.
+            </p>
+            <span class="story-outcome">Setup: repurposed dish + handmade L-band feed + SDR chain</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/IMG_8201.jpeg" target="_blank" rel="noopener">
+            <img src="assets/IMG_8201.jpeg" alt="Close-up of the handmade cantenna and custom 3D-printed mounting clamp" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">12 · Feed fabrication</div>
+            <h3>A handmade cantenna feed replaced the dish's stock LNB.</h3>
+            <p>
+              The dish's original receiver was swapped for a fabricated cylindrical cantenna tuned for
+              L-band. A custom 3D-printed clamp holds the feed near the dish's focal point while still
+              letting its position and pointing be adjusted between test passes.
+            </p>
+            <span class="story-outcome">Build: adjustable 3D-printed feed mount + coaxial probe</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/abi_rgb_ABI_False_Color_map-2.png" target="_blank" rel="noopener">
+            <img src="assets/abi_rgb_ABI_False_Color_map-2.png" alt="GOES ABI false-color full-disk Earth image received through the L-band dish and cantenna feed" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">13 · First GEO capture</div>
+            <h3>The chain returned a recognizable full-disk GOES image.</h3>
+            <p>
+              An early pass through the dish and cantenna feed produced a false-color ABI composite
+              showing weather over the Pacific and the North American coastline. Visible horizontal
+              banding pointed to sync or timing issues in the L-band chain — the same kind of
+              dropout-as-diagnostic approach used earlier in the QFH debugging, later resolved in Phase 3.
+            </p>
+            <span class="story-outcome">Result: first full-disk GEO image, banding resolved in Phase 3</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/IMG_8285.jpeg" target="_blank" rel="noopener">
+            <img src="assets/IMG_8285.jpeg" alt="Holding the repurposed DirecTV dish as an early proof-of-concept check for catching the GOES signal" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">14 · Proof of concept</div>
+            <h3>Before committing to the build, we checked whether the repurposed dish could even catch GOES.</h3>
+            <p>
+              With the cantenna feed in hand, we held the DirecTV dish up as a quick proof-of-concept test —
+              confirming there was a realistic shot at catching the GOES downlink before investing further
+              time refining the feed and mount.
+            </p>
+            <span class="story-outcome">Check: repurposed dish confirmed viable before further build-out</span>
+          </div>
+        </article>
+        
+      </div>
+
+      
+      <div class="qfh-story-intro">
+        <h2>Phase 3 · An 8-ft Refurbished Dish — GOES HRIT &amp; Himawari AHI</h2>
+        <p>
+          Rather than modify the Phase 2 dish, we picked up an 8-foot mesh parabolic reflector off
+          Facebook Marketplace in Santa Clara, rebuilt it, and paired it with a new handmade cantenna
+          feed as a second, independent L-band receive chain. The larger aperture opened up more of the
+          GEO L-band spectrum — including the GOES HRIT downlink at 1694.1 MHz and, as a milestone,
+          Japan's Himawari-9 AHI broadcast — while the original DirecTV/cantenna setup from Phase 2 kept
+          running in parallel as its own receiver.
+        </p>
+      </div>
+
+      <div class="story-grid">
+        <article class="story-card">
+          <a href="assets/IMG_8429.jpeg" target="_blank" rel="noopener">
+            <img src="assets/IMG_8429.jpeg" alt="Disassembling the old antenna on the rooftop to clear the site for a permanent GOES dish installation" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">15 · Clearing the rooftop</div>
+            <h3>We took down the old antenna to make room for a permanent GOES dish.</h3>
+            <p>
+              Before the 8-ft reflector could go up, the rooftop site had to be cleared. We disassembled
+              the prior antenna hardware from the mast, marking this spot as the intended permanent home
+              for the new GOES reception dish.
+            </p>
+            <span class="story-outcome">Prep: rooftop site cleared for the permanent installation</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/IMG_8664.jpeg" target="_blank" rel="noopener">
+            <img src="assets/IMG_8664.jpeg" alt="Rebuilt 8-foot mesh dish with a new cantenna feed, assembled as a second independent L-band receive chain" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">16 · Rebuild and refurbishment</div>
+            <h3>The dish needed a full rebuild before it could go back on the air.</h3>
+            <p>
+              The reflector's mesh, ribs, and mount were cleaned up and refurbished, and we built a new
+              cantenna feed for it from scratch rather than reusing the Phase 2 design — giving this dish
+              its own independent receive chain.
+            </p>
+            <span class="story-outcome">Result: dish structure rebuilt and paired with a new cantenna feed</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/IMG_8668.jpeg" target="_blank" rel="noopener">
+            <img src="assets/IMG_8668.jpeg" alt="Adjusting and centering the new cantenna feed on the refurbished dish's focal point" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">17 · Feed integration and pointing</div>
+            <h3>Centering the new feed on the focal point took hands-on iteration.</h3>
+            <p>
+              As with the cantenna on the DirecTV dish, feed position directly drove signal quality. We
+              adjusted the new feed's standoff distance and centering on the refurbished reflector by eye
+              and by watching live SNR in SatDump, tightening the mount once the response peaked.
+            </p>
+            <span class="story-outcome">Fit: new cantenna feed centered and locked at the focal point</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/IMG_8671.jpeg" target="_blank" rel="noopener">
+            <img src="assets/IMG_8671.jpeg" alt="Reviewing feed geometry and mount stability with a mentor before permanent installation" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">18 · Design review</div>
+            <h3>A second pair of eyes helped catch geometry issues before the permanent mount.</h3>
+            <p>
+              Before committing to a rooftop install, we walked through the feed geometry and mount
+              stability with a mentor familiar with parabolic reflector antennas — checking focal offset,
+              mesh reflectivity at L-band, and wind-load concerns for the permanent mount.
+            </p>
+            <span class="story-outcome">Check: feed geometry and mount plan reviewed before installation</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/IMG_8674.jpeg" target="_blank" rel="noopener">
+            <img src="assets/IMG_8674.jpeg" alt="SatDump showing a synced GOES HRIT downlink at 1694.1 MHz with 13 dB SNR and decoder status" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">19 · First GOES HRIT sync</div>
+            <h3>The rebuilt dish locked onto the GOES HRIT downlink at 1694.1 MHz — decisively.</h3>
+            <p>
+              SatDump showed a clean signal envelope in the FFT and waterfall, with the BPSK demodulator
+              holding a steady 13 dB SNR and constant lock, versus roughly 2 dB SNR on the Phase 2
+              DirecTV dish. Both the CCSDS Viterbi and deframer reported SYNCED, confirming the bigger
+              aperture and rebuilt feed closed the GOES HRIT link with real margin.
+            </p>
+            <span class="story-outcome">Result: 13 dB SNR and constant BPSK lock, vs ~2 dB on the DirecTV dish</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/abi_rgb_ABI_False_Color_map_compressed.webp" target="_blank" rel="noopener">
+            <img src="assets/abi_rgb_ABI_False_Color_map_compressed.webp" alt="Clean full-disk GOES ABI false-color composite with no banding" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">20 · Banding resolved</div>
+            <h3>The horizontal banding from Phase 2's first GEO capture is gone.</h3>
+            <p>
+              Where the Phase 2 ABI composite showed visible sync-timing banding, this full-disk
+              false-color capture came through clean — confirming the timing and sync issues flagged as an
+              open diagnostic in Phase 2 have been resolved.
+            </p>
+            <span class="story-outcome">Fix: full-disk ABI composite reconstructed without banding artifacts</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/ahi_rgb_Clean_Longwave_IR_Window_Band_map_compressed.webp" target="_blank" rel="noopener">
+            <img src="assets/ahi_rgb_Clean_Longwave_IR_Window_Band_map_compressed.webp" alt="Full-disk longwave IR composite from Japan's Himawari-9 AHI, received on the second dish" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">21 · Himawari AHI milestone</div>
+            <h3>The second dish also pulled in Japan's Himawari-9 AHI broadcast.</h3>
+            <p>
+              Beyond GOES, the larger aperture picked up the Advanced Himawari Imager downlink, producing
+              a clean full-disk longwave-IR composite. A false-color AHI product is still being tuned and
+              is a work in progress, but this milestone shows the receive chain isn't limited to a single
+              satellite family.
+            </p>
+            <span class="story-outcome">Milestone: first cross-constellation GEO capture (GOES + Himawari)</span>
+          </div>
+        </article>
+      </div>
+
+      
+      <div class="qfh-story-intro">
+        <h2>Phase 4 · Autonomous Pointing — Closed-Loop Actuator Control (in progress)</h2>
+        <p>
+          With reception proven, the next step is giving the 8-ft dish its own pointing authority. The
+          240&nbsp;cm C/Ku reflector sits on a true polar mount driven by an HTS TVRO linear actuator, so the
+          control problem is not "set an elevation angle": the actuator rotates the dish about a tilted
+          polar axis, and every target has to be expressed as a drive angle on that axis. The controller is
+          being built and verified on the bench, before the dish goes back up, so that sensor behavior and
+          calibration are known quantities at installation. I'm continuing this work remotely from Tokyo
+          with Luis Nuñez Lopez on site.
+        </p>
+      </div>
+      <div class="spec-strip">
+        <div class="spec-cell">
+          <div class="spec-value">~32.2°</div>
+          <div class="spec-label">Polar axis tilt<br>(Davis, CA)</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-value">~6.3°</div>
+          <div class="spec-label">Declination<br>offset</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-value">~15.2°</div>
+          <div class="spec-label">GOES-18 actuator<br>drive angle</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-value">90.8 cm</div>
+          <div class="spec-label">Cantenna focal<br>distance</div>
+        </div>
+      </div>
+
+      <div class="story-grid">
+        <article class="story-card">
+          <a href="assets/moon_pid_bench_setup.jpg" target="_blank" rel="noopener">
+            <img src="assets/moon_pid_bench_setup.jpg" alt="Lab bench with the actuator controller and laptops in front of the 8-ft mesh dish on its polar mount" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">22 · Mount geometry &amp; pointing software</div>
+            <h3>A polar mount is not an elevation hinge, and the software had to know that.</h3>
+            <p>
+              The original actuator math treated the dish like an az/el mount and targeted GOES-18's ~42.7°
+              elevation. Working through the geometry showed the actuator drives east-west rotation about the
+              polar axis, so the real target is the ~15.2° longitude difference; pole tilt and declination
+              are set once mechanically. A Python host tool now turns TLEs (SGP4) or a GEO slot into that
+              drive angle and sends it to the controller over USB, and an SNR-peaking loop that closes on
+              live SDR signal strength is complete and tested in simulation.
+            </p>
+            <span class="story-outcome">Build: satellite position → drive angle → controller</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <video controls autoplay muted loop playsinline preload="metadata" poster="assets/moon_encoder_pid_demo_poster.jpg" aria-label="Earlier printed encoder housing with a limit-switch arc on the dish mount, turning as the actuator drives the dish">
+            <source src="assets/moon_encoder_pid_demo.mp4" type="video/mp4">
+          </video>
+          <div class="story-copy">
+            <div class="story-step">23 · Position sensing, first encoder housing</div>
+            <h3>The actuator's own feedback couldn't be trusted, so the angle is read at the pivot.</h3>
+            <p>
+              The first plan counted the actuator's internal reed-switch pulses after a homing move. On an
+              actuator this old, that feedback proved unreliable, so the dish angle is now read directly by an
+              AS5600 magnetic rotary encoder on the pivot. The first printed housing, designed in CAD, also
+              carried a curved arc of mechanical limit switches for ±15° travel limits. The switches did
+              not work reliably on the mount, so end-of-travel detection moved into software.
+            </p>
+            <span class="story-outcome">Iteration: reed pulses → absolute encoder; switches → software</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/moon_encoder_mount_current.jpg" target="_blank" rel="noopener">
+            <img src="assets/moon_encoder_mount_current.jpg" alt="Current swept 3D-printed encoder mount with the encoder board bolted to its end" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">24 · Current mount &amp; final firmware</div>
+            <h3>A swept printed mount and Luis's firmware hold the dish at a commanded angle.</h3>
+            <p>
+              The swept mount above is the version on the dish now. Luis Nuñez Lopez wrote the final
+              firmware, controller_final: a 50&nbsp;Hz PID loop on encoder angle that slows inside 1.5° and
+              stops within a 0.25° deadband. It calibrates itself by driving to the actuator's internal
+              cam stops, which it detects when the encoder stops moving, and centres 0° between them. It
+              cuts the motor on a stall, on lost encoder readings, or on the kill switch, and a watchdog
+              resets the board if the code hangs.
+            </p>
+            <span class="story-outcome">Status: official firmware, holding angle on the dish</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a href="assets/moon_pid_control_board.jpg" target="_blank" rel="noopener">
+            <img src="assets/moon_pid_control_board.jpg" alt="Arduino-compatible board, motor driver and panel buttons for the dish actuator on a printed base plate" loading="lazy">
+          </a>
+          <div class="story-copy">
+            <div class="story-step">25 · Controller hardware</div>
+            <h3>Bench-verified electronics, and a motor driver that had to be replaced.</h3>
+            <p>
+              The actuator motor was confirmed on a bench supply before any control code ran. The board pairs
+              an Arduino-compatible microcontroller with the motor driver, panel buttons for jogging the dish
+              without a laptop, and a kill switch. Both channels of the original L298N driver burned out, on
+              two separate boards, from current and heat driving the jack at 25&nbsp;V, so the controller
+              moved to a BTS7960 (HW-039) high-current bridge.
+            </p>
+            <span class="story-outcome">Fix: L298N retired, BTS7960 high-current driver</span>
+          </div>
+        </article>
+      </div>
+
+      <p class="next-up">
+        Next up: remount the dish, bring the SNR-peaking loop up on the real dish and RTL-SDR, and close the
+        outer loop from satellite position to peak signal, moving MOON from manual aiming toward a fully
+        autonomous passive ground segment.
+      </p>
+    
+</div>
+<p class="next-project"><a href="odin.html">Next: ODIN</a></p>
+</div>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Kai Hori</p>
+  <ul>
+    <li><a href="mailto:horipapa0613@gmail.com">Email</a></li>
+    <li><a href="https://linkedin.com/in/kai-hori" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="https://github.com/kaihori613" target="_blank" rel="noopener">GitHub</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Respect the visitor's reduced-motion setting for the autoplaying clip.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+  }
+</script>
+
+</body>
+</html>
