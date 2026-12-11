@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPH Fluid Simulation | Kai Hori</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="name" href="index.html">Kai Hori<span aria-hidden="true"><i>Aero</i><i>Mech</i></span></a>
+  <p class="clock"><span data-date></span><span data-clock></span>Tokyo</p>
+  <nav aria-label="Main"><ul><li><a href="index.html">Work</a></li><li><a href="coursework.html">Coursework</a></li><li><a href="about.html">About</a></li><li><a href="about.html#contact">Contact</a></li></ul></nav>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="lead">
+  <div class="pics">
+    <h1>SPH Fluid Simulation</h1>
+    <p class="kind">Internship</p>
+    <div class="fig"><img src="assets/sph_cover.jpg" alt="Simulated fluid particles flowing around a sphere"></div>
+    <p class="label fig-label">[Fig 01] Particle collision test</p>
+  </div>
+  <div class="details">
+<p class="project-tag">Numerical Simulation · NeuralX</p>
+
+<h2>GPU SPH Fluid Simulation</h2><p class="project-desc">
+    Real-time weakly compressible Smoothed Particle Hydrodynamics simulation built during a
+    research internship at NeuralX. Developed a Unity compute-shader pipeline for water-like
+    particle motion, including density estimation, pressure solving, viscosity, boundary collision,
+    XSPH smoothing, vorticity confinement, and surface-tension behavior.
+  </p>
+
+  <div class="project-tools">
+    <span class="tool-badge">Unity</span>
+    <span class="tool-badge">C#</span>
+    <span class="tool-badge">HLSL</span>
+    <span class="tool-badge">Compute Shaders</span>
+    <span class="tool-badge">WCSPH</span>
+    <span class="tool-badge">Tait EOS</span>
+    <span class="tool-badge">Spatial Hashing</span>
+    <span class="tool-badge">Raymarching</span>
+  </div>
+
+  
+  </div>
+</div>
+
+<div class="page">
+<div class="project">
+<div class="qfh-story-intro">
+    <h2>Solver pipeline</h2>
+    <p>
+      The strongest version of the simulation used a force-based WCSPH approach rather than the
+      earlier relaxation-based experiments. Particles were organized with a GPU spatial grid using
+      sorted cell keys, cell-start/cell-end buffers, and local neighbor lookup. Each frame computed
+      density from nearby particles, evaluated pressure using a Tait equation of state, applied
+      pressure and viscosity forces, then advanced particle positions through the compute-shader
+      integration pipeline.
+    </p>
+  </div>
+
+  <div class="qfh-story-intro">
+    <h2>Stability and visual behavior</h2>
+    <p>
+      A major part of the work was debugging simulation stability: tuning smoothing radius,
+      timestep size, pressure stiffness, damping, boundary response, and collision behavior until
+      the fluid moved naturally without exploding numerically. XSPH velocity smoothing helped reduce
+      particle noise, while vorticity confinement and surface-tension terms improved the water-like
+      motion and surface cohesion.
+    </p>
+  </div>
+
+  <div class="cad-viewer-wrap">
+    <video controls aria-label="Raymarched fluid surface simulation" preload="metadata" poster="assets/sph_fluid_render_poster.jpg">
+      <source src="assets/Demo-3-compressed.mp4" type="video/mp4">
+      Your browser does not support embedded video.
+    </video>
+    <div class="cad-viewer-caption">
+      Raymarched fluid surface · GPU particle simulation rendered as a continuous fluid volume
+    </div>
+  </div>
+
+  <div class="cad-viewer-wrap">
+    <video controls aria-label="Particle collision test" preload="metadata" poster="assets/sph_particle_collision_poster.jpg">
+      <source src="assets/Demos-4-compressed.mp4" type="video/mp4">
+      Your browser does not support embedded video.
+    </video>
+    <div class="cad-viewer-caption">
+      Particle-level collision test · debugging boundary response and particle stability
+    </div>
+  </div>
+    <div class="qfh-story-intro">
+    <h2>Code highlight · WCSPH solver structure</h2>
+    <p>
+      The implementation was organized as a GPU compute pipeline: particle positions were
+      inserted into a spatial hash grid, sorted by cell, scanned into cell-start/cell-end ranges,
+      then used for local neighbor lookup during density, pressure, viscosity, smoothing,
+      and collision kernels.
+    </p>
+  </div>
+
+  <div class="cad-viewer-wrap">
+    <details>
+      <summary>
+        Unity C# manager · high-level GPU solver dispatch order
+      </summary>
+      <pre tabindex="0" role="region" aria-label="Source code"><code>// Simplified Unity C# solver loop
+void FixedUpdate()
+{
+    // 1. Predict / clear buffers
+    sphShader.SetFloat("_DeltaTime", Time.fixedDeltaTime);
+    sphShader.SetInt("_ParticleCount", particleCount);
+
+    // 2. Build spatial hash grid
+    Dispatch("ComputeCellKeys");
+    Dispatch("BitonicSort");
+    Dispatch("FindCellRanges");
+
+    // 3. SPH physics
+    Dispatch("ComputeDensityPressure");
+    Dispatch("ComputeForces");
+
+    // 4. Stabilization and integration
+    Dispatch("ApplyXSPH");
+    Dispatch("IntegrateParticles");
+    Dispatch("SolveBoundaryCollisions");
+
+    // 5. Send particle data to renderer / raymarch pass
+    renderMaterial.SetBuffer("_Particles", particleBuffer);
+}</code></pre>
+    </details>
+  </div>
+
+  <div class="cad-viewer-wrap">
+    <details>
+      <summary>
+        HLSL compute shader · density estimate + Tait EOS pressure
+      </summary>
+      <pre tabindex="0" role="region" aria-label="Source code"><code>// Simplified HLSL density + pressure kernel
+[numthreads(128, 1, 1)]
+void ComputeDensityPressure(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= _ParticleCount) return;
+
+    float3 xi = _Particles[i].position;
+    float density = 0.0;
+
+    // Search neighboring grid cells only, not every particle
+    int3 baseCell = WorldToCell(xi);
+
+    for (int z = -1; z <= 1; z++)
+    for (int y = -1; y <= 1; y++)
+    for (int x = -1; x <= 1; x++)
+    {
+        int3 cell = baseCell + int3(x, y, z);
+        uint start = _CellStarts[HashCell(cell)];
+        uint end   = _CellEnds[HashCell(cell)];
+
+        for (uint n = start; n < end; n++)
+        {
+            uint j = _SortedParticleIndices[n];
+            float3 xj = _Particles[j].position;
+            float r = length(xi - xj);
+
+            if (r < _SmoothingRadius)
+            {
+                density += _ParticleMass * Poly6Kernel(r, _SmoothingRadius);
+            }
+        }
+    }
+
+    // Tait equation of state for weakly-compressible SPH
+    float pressure = _PressureStiffness *
+        (pow(density / _RestDensity, _TaitGamma) - 1.0);
+
+    _Particles[i].density = max(density, _RestDensity);
+    _Particles[i].pressure = pressure;
+}</code></pre>
+    </details>
+  </div>
+
+  <div class="cad-viewer-wrap">
+    <details>
+      <summary>
+        HLSL compute shader · pressure, viscosity, XSPH smoothing, and integration
+      </summary>
+      <pre tabindex="0" role="region" aria-label="Source code"><code>// Simplified force kernel
+[numthreads(128, 1, 1)]
+void ComputeForces(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= _ParticleCount) return;
+
+    Particle pi = _Particles[i];
+
+    float3 pressureForce = 0;
+    float3 viscosityForce = 0;
+    float3 xsphCorrection = 0;
+
+    // Neighbor loop uses the same spatial grid lookup
+    ForEachNeighbor(pi.position, _SmoothingRadius)
+    {
+        Particle pj = _Particles[j];
+        float3 rij = pi.position - pj.position;
+        float r = length(rij);
+
+        if (r > 0.0 && r < _SmoothingRadius)
+        {
+            float3 gradW = SpikyGradient(rij, _SmoothingRadius);
+
+            pressureForce += -_ParticleMass *
+                (pi.pressure + pj.pressure) /
+                (2.0 * pj.density) * gradW;
+
+            viscosityForce += _Viscosity * _ParticleMass *
+                (pj.velocity - pi.velocity) /
+                pj.density * ViscosityLaplacian(r, _SmoothingRadius);
+
+            xsphCorrection += _ParticleMass *
+                (pj.velocity - pi.velocity) /
+                pj.density * Poly6Kernel(r, _SmoothingRadius);
+        }
+    }
+
+    float3 acceleration =
+        (pressureForce + viscosityForce) / pi.density +
+        _Gravity;
+
+    pi.velocity += acceleration * _DeltaTime;
+    pi.velocity += _XSPHStrength * xsphCorrection;
+    pi.position += pi.velocity * _DeltaTime;
+
+    _Particles[i] = pi;
+}</code></pre>
+    </details>
+  </div>
+</div>
+<p class="next-project"><a href="coursework.html">Next: Coursework</a></p>
+</div>
+</main>
+
+<footer class="site-footer">
+  <p class="big-name"><span>Kai</span> <span>Hori</span></p>
+  <div class="cells">
+    <div><b>[Contact]</b><a href="mailto:horipapa0613@gmail.com">horipapa0613@gmail.com</a></div>
+    <div><b>[Local time]</b><span data-clock></span> Tokyo</div>
+    <div><b>[Links]</b><a href="https://linkedin.com/in/kai-hori" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://github.com/kaihori613" target="_blank" rel="noopener">GitHub</a>, <a href="about.html#contact">Resume</a></div>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+
+</body>
+</html>
