@@ -136,3 +136,16 @@ pre { margin: 0.5rem 0 1rem; padding: 1.25rem; overflow: auto; background: var(-
   .docs-pdf { display: none; }
 }
 @media (max-width: 24rem) { .skills-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Accent: canary yellow, always behind blue text or an image and never as a text color.
+   Blue on yellow is 6:1 or better, and the pair stays distinct in every common color blindness. */
+:root { --canary: #ffe14d; }
+.work .plate:has(.whole, .disc) { background: var(--canary); }
+.site-header [aria-current] { background: var(--canary); box-shadow: 0 0 0 0.375rem var(--canary); }
+.work h2 a:hover, main a:not(.plate):hover { background: var(--canary); }
+.story-outcome { display: inline; padding: 0.125rem 0.375rem; background: var(--canary); -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.75; }
+.story-copy p { margin-bottom: 0.5rem; }
+::selection { background: var(--canary); color: var(--ink); }
+
+.site-footer { background: var(--ink); color: var(--paper); padding-block: clamp(2rem, 5vw, 4rem); }
+.site-footer :focus-visible { outline-color: var(--canary); }
