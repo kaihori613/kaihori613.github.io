@@ -1,14 +1,13 @@
-/* Quiet Helvetica, slate on soft grey rather than black on white.
-   On the page background: text 10.8:1, grey 6.0:1, links 7.7:1 (AA needs 4.5:1).
-   Blue stays distinct in every common color blindness, and links are also underlined. */
+/* Quiet Helvetica, soft black on gallery white.
+   On the page background: text 13.8:1, grey 5.8:1 (AA needs 4.5:1).
+   Links are marked by underlines, never by color alone. */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --paper: #f2f3f5;
-  --ink: #2e3744;
-  --grey: #535d6b;
-  --link: #1c4a96;
-  --plate: #e4e7eb;
+  --paper: #fafaf9;
+  --ink: #2a2a28;
+  --grey: #63635f;
+  --plate: #f1f1ef;
   --pad: clamp(1.25rem, 2vw, 1.75rem);
   --gap: clamp(1.5rem, 3vw, 2.5rem);
   --title: clamp(2rem, 1rem + 3.6vw, 4rem);
@@ -17,7 +16,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body { font: 1rem/1.55 Helvetica, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
 
-a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 img, video, iframe { display: block; width: 100%; max-width: 100%; border: 0; }
 h1, h2, h3 { font-weight: 700; line-height: 1.2; text-wrap: balance; }
