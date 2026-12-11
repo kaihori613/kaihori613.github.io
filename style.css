@@ -1,13 +1,13 @@
-/* Quiet Helvetica, soft black on gallery white.
-   On the page background: text 13.8:1, grey 5.8:1 (AA needs 4.5:1).
+/* Quiet Helvetica, archive blue on near-white.
+   On the page background: text 8.2:1, secondary text 5.7:1 (AA needs 4.5:1).
    Links are marked by underlines, never by color alone. */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --paper: #fafaf9;
-  --ink: #2a2a28;
-  --grey: #63635f;
-  --plate: #f1f1ef;
+  --paper: #fbfbfa;
+  --ink: #1c4a96;
+  --grey: #4a6593;
+  --plate: #eef1f6;
   --pad: clamp(1.25rem, 2vw, 1.75rem);
   --gap: clamp(1.5rem, 3vw, 2.5rem);
   --title: clamp(2rem, 1rem + 3.6vw, 4rem);
